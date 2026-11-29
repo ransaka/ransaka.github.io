@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RVTWV1VZXC"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RVTWV1VZXC');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849280467589">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Building a Multi-Agent Application to Interact with Google Products  | Ransaka&#39;s Blog</title>
+    <meta name="title" content="Building a Multi-Agent Application to Interact with Google Products  | Ransaka's Blog">
+    <meta name="description" content="A step-by-step introduction to Google's Agent Development Kit (ADK) and how to build multi-agent systems with OAuth2 and OpenAPI tools.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ransaka.github.io/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products/">
+    <meta property="og:title" content="Building a Multi-Agent Application to Interact with Google Products  | Ransaka's Blog">
+    <meta property="og:description" content="A step-by-step introduction to Google's Agent Development Kit (ADK) and how to build multi-agent systems with OAuth2 and OpenAPI tools.">
+    <meta property="og:image" content="https://ransaka.github.io/images/google-adk-multi-agent/01-fig.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Building a Multi-Agent Application to Interact with Google Products  | Ransaka's Blog">
+    <meta property="og:site_name" content="Ransaka&#x27;s Blog">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products/">
+    <meta name="twitter:title" content="Building a Multi-Agent Application to Interact with Google Products  | Ransaka's Blog">
+    <meta name="twitter:description" content="A step-by-step introduction to Google's Agent Development Kit (ADK) and how to build multi-agent systems with OAuth2 and OpenAPI tools.">
+    <meta name="twitter:image" content="https://ransaka.github.io/images/google-adk-multi-agent/01-fig.png">
+    <meta name="twitter:image:alt" content="Building a Multi-Agent Application to Interact with Google Products  | Ransaka's Blog">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
+    <link href="../../../resources/css/retype.css?v=4.6.0.849280467589" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849280467589" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849280467589" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849280467589" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://ransaka.github.io/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../images/blog/age_dist.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">Ransaka&#x27;s Blog</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="building-a-multi-agent-application-to-interact-with-google-products">Building a Multi-Agent Application to Interact with Google Products</h1>
+<div class="-mt-3 mb-12 flex flex-wrap text-sm text-gray-400 dark:text-dark-350 items-center">
+    <div class="flex items-center shrink-0">Published&nbsp;<span>2025-04-23</span></div>
+</div>
+
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">A step-by-step introduction to Google's Agent Development Kit (ADK) and how to build multi-agent systems with OAuth2 and OpenAPI tools.</div>
+<blockquote>
+<p>In this article, I will provide a step-by-step introduction to Google&#x27;s brand-new multi-agent orchestration framework, Google ADK, and explain how to use ADK to build multi-agent systems.</p>
+</blockquote>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/01-fig.png" alt="The workflow that we are building" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="1035" />
+    <figcaption class="caption">The workflow that we are building</figcaption>
+</figure>
+<p>First of all, there are a few prerequisites for this project. We will need a Google Client ID and Client Secret, as we need to authorize users via OAuth.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<blockquote>
+<p>Creating google client id and client secret.</p>
+</blockquote>
+<p>Head to the Google Cloud Console, select <em><strong>APIs &amp; Services</strong></em>, and then go to <em><strong>Credentials</strong></em>.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/02-fig.png" alt="Step 1: Creating an OAuth client" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="323" />
+    <figcaption class="caption">Step 1: Creating an OAuth client</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/03-fig.png" alt="Step 1: Creating an OAuth client" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="649" />
+    <figcaption class="caption">Step 1: Creating an OAuth client</figcaption>
+</figure>
+<p><strong>Step 2</strong></p>
+<p>Click <em>Add URI</em> under <em><strong>Authorized Redirect URIs</strong></em>. This is where you redirect users after they successfully authorize. Since this is a demo application, you can set this as your local endpoint. I set mine as <code translate="no" v-pre>http://localhost:8000/callback</code>.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/04-fig.png" alt="Add the redirect URI and save the client details" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="583" />
+    <figcaption class="caption">Add the redirect URI and save the client details</figcaption>
+</figure>
+<p>Perfect, that&#x27;s all. Now you are ready for the next step. Before proceeding, note down the Client ID, Client Secret, and Redirect URI.</p>
+<h2 id="building-agents">Building Agents</h2>
+<p>Okay, now it&#x27;s time to orchestrate these agents to achieve the idea we are building. As a quick refresher, this is the idea we have.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/05-fig.png" alt="It's really simple but ideal for getting started and exploring." class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="484" />
+    <figcaption class="caption">It's really simple but ideal for getting started and exploring.</figcaption>
+</figure>
+<p>First things first, you will need to install the Google Agent Development Kit beforehand. Follow <a href="https://google.github.io/adk-docs/get-started/quickstart/"><em>these steps</em></a> to install it. I recommend installing it in a separate environment to avoid version conflicts.</p>
+<h3 id="understanding-googles-adk-agent-categories">Understanding Google&#x27;s ADK Agent Categories</h3>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/06-fig.png" alt="Image credit: google-adk-documentation" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="480" />
+    <figcaption class="caption">Image credit: google-adk-documentation</figcaption>
+</figure>
+<p>The Agent Development Kit offers flexibility to choose agents based on our requirements. Each agent has its reasons for being selected. Here, I will choose an LLM-based agent for my task. It allows flexibility to select available sub-agents for task delegation based on user queries.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/07-fig.png" alt="Our root agent" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="343" />
+    <figcaption class="caption">Our root agent</figcaption>
+</figure>
+<div id="understanding-googles-adk-agent-categories-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">from google.adk.agents import LlmAgent
+
+router_agent = LlmAgent(
+    model=MODEL_NAME,
+    name=&quot;task_router_agent&quot;,
+    description=&quot;Acts as the main interface, routing tasks to Gmail or Calendar agents or answering general questions.&quot;,
+    instruction=&quot;&quot;&quot;Understand the user's request.
+                - If the request relates to Gmail (reading/sending email, user profile), delegate the task to the 'google_gmail_agent'.
+                - If the request relates to Google Calendar (listing/creating events), delegate the task to the 'google_calendar_agent'.
+                - If the user asks a general question not related to Gmail or Calendar tools, answer it using your own knowledge.
+                - If you are unsure which agent to use or the request is ambiguous, ask the user for clarification.
+                - If a sub-agent reports an error, relay the exact error message to the user.&quot;&quot;&quot;, # debugging purposes
+    sub_agents=[...]
+)</code></pre>
+</doc-codeblock></div>
+<p>Alright, it&#x27;s clear and straightforward. However, notice the <code translate="no" v-pre>sub_agents</code> argument we provided for the <code translate="no" v-pre>LlmAgent</code> class. This is where we tell them about the available agents for task delegation. Next, we can start building sub-agents.</p>
+<h3 id="building-sub-agents">Building Sub Agents</h3>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/08-fig.png" alt="Workflow, up to sub-agents" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="918" />
+    <figcaption class="caption">Workflow, up to sub-agents</figcaption>
+</figure>
+<p>Perfect, now it&#x27;s time to code our agents. It&#x27;s no different from our <code translate="no" v-pre>router_agent</code>.</p>
+<div id="building-sub-agents-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">gmail_agent = LlmAgent(
+    model=MODEL_NAME,
+    name=&quot;google_gmail_agent&quot;,
+    description=&quot;Handles Gmail tasks like reading emails, sending emails, and checking user profiles.&quot;,
+    instruction=&quot;You handle queries related to Gmail. Do not ask any followup questions related to user ids, gmail ids etc. The special string `me` is used to refer to the authenticated user. You don't need to know the actual email address or user ID if you're making requests on behalf of the logged-in user. Use the available tools to fulfill the user's request. If you encounter an error, provide the *exact* error message so the user can debug.&quot;,
+    tools=gmail_tools
+)
+
+calendar_agent = LlmAgent(
+    model=MODEL_NAME,
+    name=&quot;google_calendar_agent&quot;,
+    description=&quot;Handles Calendar tasks like listing events, creating events, and getting event details.&quot;,
+    instruction=&quot;You handle queries related to Google Calendar. Never ask user to provide the calendarId, users's main Google Calendar ID is usually just 'primary'. Use the available tools to fulfill the user's request. If you encounter an error, provide the *exact* error message so the user can debug.&quot;,
+    tools=calendar_tools
+)</code></pre>
+</doc-codeblock></div>
+<p>There is an additional input called <code translate="no" v-pre>tools</code>. These are the usual tools we provide to agents to enhance their capabilities. However, things are different here. To access Google product details like Calendar and Gmail, we need the user&#x27;s consent, also known as authorization. Only then can these tools function. In this tutorial, I&#x27;m going to use the OAuth authorization protocol that Google offers, but you can use different authorization methods depending on the application you&#x27;re integrating.</p>
+<p>In this step, I assume you have the Google client ID, client secret, and redirect URI set up in the prerequisite section.</p>
+<h3 id="authorization-and-defining-tools">Authorization and Defining Tools</h3>
+<p>Google&#x27;s ADK offers very convenient building blocks to handle the authorization process smoothly. All we need to do is define the tools, their specifications, and authorization details.</p>
+<p>For the tools&#x27; API specification, you can follow these steps. The purpose of the API specification is to give the LLM an understanding of how these tools should be used, which parameters to include, and so on.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/09-fig.png" alt="Example OpenAPI spec. for Calendar" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="918" />
+    <figcaption class="caption">Example OpenAPI spec. for Calendar</figcaption>
+</figure>
+<p>Generating an <a href="https://en.wikipedia.org/wiki/OpenAPI_Specification">OpenAPI specification</a> from the <a href="https://cloud.google.com/docs/discovery">Google Discovery API</a> is relatively easy. I found the following tool more convenient. All you have to do is find the relevant Google Discovery API for your product of interest, head over to <a href="https://lucybot-inc.github.io/api-spec-converter/">https://lucybot-inc.github.io/api-spec-converter/</a>, select the source and destination formats, and download the results. Nevertheless, all API specifications related to this task are available in my <a href="https://github.com/Ransaka/google-service-agent/tree/main"><em>GitHub repository</em></a>. Great! Now we can define the tools for sub-agents.</p>
+<div id="authorization-and-defining-tools-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">from google.adk.tools.openapi_tool.openapi_spec_parser.openapi_toolset import OpenAPIToolset
+from fastapi.openapi.models import OAuth2, OAuthFlowAuthorizationCode, OAuthFlows
+from google.adk.auth import AuthConfig, AuthCredential, AuthCredentialTypes, OAuth2Auth
+
+required_scopes = {
+    &quot;https://www.googleapis.com/auth/gmail.readonly&quot;: &quot;gmail read scope&quot;,
+    &quot;https://www.googleapis.com/auth/gmail.send&quot;: &quot;gmail send scope&quot;,
+    &quot;https://www.googleapis.com/auth/userinfo.profile&quot;: &quot;user profile scope&quot;,
+    &quot;https://www.googleapis.com/auth/calendar.events&quot;: &quot;calendar read/write events scope&quot;,
+    &quot;https://www.googleapis.com/auth/calendar.calendarlist&quot;: &quot;calendar read scope&quot;
+}
+
+auth_scheme = OAuth2(
+    flows=OAuthFlows(
+        authorizationCode=OAuthFlowAuthorizationCode(
+            authorizationUrl=&quot;https://accounts.google.com/o/oauth2/auth&quot;,
+            tokenUrl=&quot;https://oauth2.googleapis.com/token&quot;,
+            scopes=required_scopes,
+        )
+    )
+)
+
+auth_credential = AuthCredential(
+    auth_type=AuthCredentialTypes.OAUTH2,
+    oauth2=OAuth2Auth(
+        client_id=client_id,
+        client_secret=client_secret
+    ),
+)
+
+with open(&quot;api_specs/open_api_gmail_spec.txt&quot;, &quot;r&quot;) as f:
+    gmail_spec_str = f.read()
+
+gmail_api_toolset = OpenAPIToolset(
+    spec_str=gmail_spec_str,
+    spec_str_type='yaml',
+    auth_scheme=auth_scheme,
+    auth_credential=auth_credential,
+)
+
+gmail_selected_tool_names = [
+    'gmail_users_messages_list', 'gmail_users_messages_get',
+    'gmail_users_messages_send', 'gmail_users_get_profile'
+]
+all_gmail_tool_names = {tool.name for tool in gmail_api_toolset.get_tools()}
+gmail_tools = [tool for tool in gmail_api_toolset.get_tools() if tool.name in gmail_selected_tool_names]
+
+with open(&quot;api_specs/open_api_calendar_spec.txt&quot;, &quot;r&quot;) as f:
+    calendar_spec_str = f.read()
+
+calendar_api_toolset = OpenAPIToolset(
+    spec_str=calendar_spec_str,
+    spec_str_type='yaml',
+    auth_scheme=auth_scheme,
+    auth_credential=auth_credential,
+)
+
+calendar_selected_tool_names = [
+    'calendar_events_list', 'calendar_events_insert', 'calendar_events_get', 'calendar_calendar_list_list'
+]
+all_calendar_tool_names = {tool.name for tool in calendar_api_toolset.get_tools()}
+calendar_tools = [tool for tool in calendar_api_toolset.get_tools() if tool.name in calendar_selected_tool_names]</code></pre>
+</doc-codeblock></div>
+<p>Now we have all the components related to tool use and authorization. It&#x27;s time to wrap the Agent with a chat interface for the demo. First, let&#x27;s revisit the workflow so far.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/10-fig.png" alt="Agents check for user consent and use tools." class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="719" />
+    <figcaption class="caption">Agents check for user consent and use tools.</figcaption>
+</figure>
+<p>Now it&#x27;s time to test the application.</p>
+<h2 id="agent-in-action">Agent in Action</h2>
+<p>The simplest way to test ADK applications is by using the command <code translate="no" v-pre>adk web</code>. This will open a web server on your local machine, allowing you to send messages, check the agent&#x27;s internal states, and understand agent handoffs. However, I will continue this testing using the command-line version. Okay, let&#x27;s start chatting!</p>
+<p>Starting with a general question.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/11-fig.png" alt="Asking a general question" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="664" />
+    <figcaption class="caption">Asking a general question</figcaption>
+</figure>
+<p>Looks good! Now, let&#x27;s try a query related to a Google product, such as listing calendar events..</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/12-fig.png" alt="Asking the agent to list upcoming events." class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="601" />
+    <figcaption class="caption">Asking the agent to list upcoming events.</figcaption>
+</figure>
+<p>Since this is the very beginning of our conversation, the application triggered the authorization flow. This will ask the user to copy the URL populated in the interface and open it in a browser. This will redirect the user to a typical Google authorization page.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/13-fig.png" alt="Typical Google authorization page" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="748" />
+    <figcaption class="caption">Typical Google authorization page</figcaption>
+</figure>
+<p>Once you click <em>Allow</em>, this will navigate you to the redirect URI you specified during the OAuth client setup. Once you have successfully authenticated, it will respond to your queries promptly, as shown below.</p>
+<figure class="content-center">
+    <img src="../../../images/google-adk-multi-agent/14-fig.png" alt="Agent responds after authentication." class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="619" />
+    <figcaption class="caption">Agent responds after authentication.</figcaption>
+</figure>
+<p>Great, now we have completed our agent setup. This agent will be able to read emails for you, summarize them, send them to a given address, and schedule events based on email content. However, doing all of these in a single prompt is currently not feasible, but it&#x27;s doable with minimal code changes. Code for this project can be accessed <a href="https://github.com/Ransaka/google-service-agent/tree/main">here</a>.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>This concludes the defined task of building a multi-agent system interacting with Google products. Based on my experiment, the Google ADK framework contains powerful agent orchestration tools and, most importantly, a massive ecosystem on GCP. For example, Google recently launched the Agent Garden, focusing on building multi-agent systems on top of Google products. This is a significant step toward organizations that need to adopt agent/multi-agent systems but hesitate due to privacy and security concerns. There&#x27;s still a long way to go, but I believe this project will inspire you to build even more amazing projects.</p>
+<p>Thank you so much for reading! Have feedback? Connect with me via <a href="https://www.linkedin.com/in/ransaka/?_l=en_US">LinkedIn</a>.</p>
+<p><em>All images, unless otherwise noted, are by the author.</em></p>
+<p><em>This article was originally published in <a href="https://medium.com/google-cloud/building-a-multi-agent-application-to-interact-with-google-products-b7ff7eb2f17d">Google Cloud - Community</a> on Medium.</em></p>
+
+                <div id="retype-tags" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-6 mb-6 clear-both">
+                    <span>
+                        <a href="../../../tags/">
+                            <svg class="inline-block -mb-px mr-1.5 text-body-link hover:text-body-link-hover" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" overflow="visible" fill="currentColor"><g><path d="M21.3 9.88l-8.59-8.59C12.52 1.11 12.27 1 12 1H2c-.55 0-1 .45-1 1v10c0 .27.11.52.29.71l8.59 8.58c.57.57 1.32.88 2.12.88s1.55-.31 2.12-.88l7.17-7.17a3.009 3.009 0 00.01-4.24zm-1.42 2.82l-7.17 7.17c-.39.39-1.02.39-1.42 0L3 11.59V3h8.59l8.29 8.29c.39.39.39 1.03 0 1.41z" /><path d="M7.01 6C6.45 6 6 6.45 6 7s.45 1 1 1 1-.45 1-1-.44-1-.99-1z" /></g></svg>
+                        </a>
+                        <span class="mr-2"><a href="../../../tags/ai-agents/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>ai-agents</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/google-adk/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>google-adk</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/multi-agent/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>multi-agent</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/oauth2/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>oauth2</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/gemini/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>gemini</span>
+                </a></span>
+                    </span>
+                
+                </div>
+
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../ransakas-blog/ai-agents-llms/ask-questions-from-a-database-with-openai-and-langchain/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Ask questions from the database and save results as files using Open​AI API and Lang​Chain</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../ransakas-blog/ai-agents-llms/building-llm-powered-coding-assistant-for-github/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Building LLM-​Powered Coding Assistant for Git​Hub: RAG with Gemini and Redis</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Building a Multi-Agent Application to Interact with Google Products", level: 3, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/ransakas-blog/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products.md" }</script>
+</body>
+</html>

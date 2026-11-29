@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RVTWV1VZXC"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RVTWV1VZXC');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849280467589">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis  | Ransaka&#39;s Blog</title>
+    <meta name="title" content="Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis  | Ransaka's Blog">
+    <meta name="description" content="How I built a GitHub repository assistant capable of answering user issues using AST dependency graphs, Gemini, Redis Vector Search, and Haystack.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-llm-powered-coding-assistant-for-github/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ransaka.github.io/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-llm-powered-coding-assistant-for-github/">
+    <meta property="og:title" content="Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis  | Ransaka's Blog">
+    <meta property="og:description" content="How I built a GitHub repository assistant capable of answering user issues using AST dependency graphs, Gemini, Redis Vector Search, and Haystack.">
+    <meta property="og:image" content="https://ransaka.github.io/images/github-rag-gemini-redis/01-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis  | Ransaka's Blog">
+    <meta property="og:site_name" content="Ransaka&#x27;s Blog">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-llm-powered-coding-assistant-for-github/">
+    <meta name="twitter:title" content="Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis  | Ransaka's Blog">
+    <meta name="twitter:description" content="How I built a GitHub repository assistant capable of answering user issues using AST dependency graphs, Gemini, Redis Vector Search, and Haystack.">
+    <meta name="twitter:image" content="https://ransaka.github.io/images/github-rag-gemini-redis/01-cover.png">
+    <meta name="twitter:image:alt" content="Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis  | Ransaka's Blog">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-llm-powered-coding-assistant-for-github.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
+    <link href="../../../resources/css/retype.css?v=4.6.0.849280467589" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849280467589" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849280467589" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849280467589" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://ransaka.github.io/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../images/blog/age_dist.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">Ransaka&#x27;s Blog</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="building-llm-powered-coding-assistant-for-github-rag-with-gemini-and-redis">Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis</h1>
+<div class="-mt-3 mb-12 flex flex-wrap text-sm text-gray-400 dark:text-dark-350 items-center">
+    <div class="flex items-center shrink-0">Published&nbsp;<span>2024-08-12</span></div>
+</div>
+
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">How I built a GitHub repository assistant capable of answering user issues using AST dependency graphs, Gemini, Redis Vector Search, and Haystack.</div>
+<blockquote>
+<p>How I build a GitHub repository assistant capable of answering user issues</p>
+</blockquote>
+<figure class="content-center">
+    <img src="../../../images/github-rag-gemini-redis/01-cover.png" alt="A nerd who loves to explore and assist people. (Generated using Canva)" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1080" height="1080" />
+    <figcaption class="caption">A nerd who loves to explore and assist people. (Generated using Canva)</figcaption>
+</figure>
+<h2 id="introduction">Introduction</h2>
+<p>Since you are reading this article, you are likely into data science, machine learning, or AI; Ultimately, you are up to programming. Programmers more often experience bugs, issues, and errors. That&#x27;s where things are getting serious, especially when working on a relatively new framework or library. At that moment, I always consider the benefits of having an intelligent assistant who possesses knowledge of various subjects and can effectively provide instruction. Once tasked, my assistant could go through the entire code repository, scan each line of code, and remember all logic for quick fixes.</p>
+<figure class="content-center">
+    <img src="../../../images/github-rag-gemini-redis/02-assistant-concept.jpg" alt="Image by Author via Canva" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1024" height="1024" />
+    <figcaption class="caption">Image by Author via Canva</figcaption>
+</figure>
+<p>That sounds quite fancy, right? Creating such a system used to seem like something out of science fiction, but it&#x27;s achievable these days, requiring only a few well-focused evenings.</p>
+<p>Let&#x27;s gear up and do some coding to achieve our task. As I described above, our assistant has the following functionalities:</p>
+<ul>
+<li>Read the entire code base and store it.</li>
+<li>Understand each member&#x27;s use within the code base (Map class/function dependencies).</li>
+<li>Pull up all the <strong>required</strong> codes when the user asks a question and provide concise instructions to solve the issue.</li>
+</ul>
+<h2 id="read-the-entire-code-base-and-store-it">Read the entire code base and store it.</h2>
+<p>We must provide a related code base to give our agent context. But the way it stores is a matter. Storing additional metadata such as docstring and function/class level dependencies will add value to the data. Because the more data we have, the more intelligent our agents become. One aspect I am concerned about here is not picking only the most relevant code pieces. But also dependent code pieces. For example, the user may have an issue with a <em>Tokenizer</em> class. Still, we aren&#x27;t fully confident the required fix can be given only by inspecting <em>Tokenizer</em> because each class/function uses the others interchangeably. That&#x27;s why we need to understand those dependencies when building such systems.</p>
+<p>Let&#x27;s break down the steps we might need to achieve this.</p>
+<ul>
+<li>Clone the GitHub repository.</li>
+<li>Read each <code translate="no" v-pre>.py</code> file it has and store details in memory.</li>
+<li>Derive function/class usage and map dependencies between them.</li>
+</ul>
+<p>This sounds straightforward, but when we recall our end goal, we can see that a few pieces are missing.</p>
+<p>Yet, we have not thought about a way to pull up necessary code pieces for user questions. The solution is combining information retrieval with vector search. But there is a catch. In most cases, we can use appropriate text columns for vector search functionality. Here, the situation is different as we are dealing with codebase. Therefore, I decided to try a few options and pick the one with decent performance. The selected workaround for this issue is,</p>
+<ul>
+<li>First, generate a description for each code piece using LLM.</li>
+<li>Then, create a new field combining code definition and LLM-generated code description. (You may obtain a Gemini API key for this)</li>
+<li>Calculate vector embeddings for newly created columns and store them in the database.</li>
+</ul>
+<p>At the end of these steps, our data structure will be something like this:</p>
+<div id="read-the-entire-code-base-and-store-it-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-json"><code v-pre class="language-json">{
+  &quot;name&quot;: &quot;warpBox&quot;,                        // Object name
+  &quot;type&quot;: &quot;function&quot;,                       // Object type
+  &quot;description&quot;: &quot;test description&quot;,        // LLM-generated description
+  &quot;uses&quot;: &quot;save, detector&quot;,                 // Other functions/classes used by this function
+  &quot;file&quot;: &quot;warp.py&quot;,                        // Containing file name
+  &quot;code&quot;: &quot;def warpBox:\n  width = ...&quot;,    // Function definition
+  &quot;docstring&quot;: &quot;&quot;,                          // Extracted docstring from function
+  &quot;embedding&quot;: [0.87, -0.15, 0.55, 0.03]    // Calculated embedding vector
+}</code></pre>
+</doc-codeblock></div>
+<p>At this point, we have to finalize the vector database we have to use. We can use vector databases like Faiss, Milvus, or any other. But this time, I decided to go ahead with the database I never used. I intended to explore something new and add that to my day-to-day toolbox. So, I ended up choosing <a href="https://redis.io/kb/doc/28x16buszr/can-i-use-redis-as-a-vector-database#:%7E:text=Answer,Redis%20as%20a%20Vector%20Database.">Redis</a>. If you continue with Redis, follow <a href="https://redis.io/docs/latest/operate/oss_and_stack/install/install-redis/">these instructions</a> to set up a Redis instance on your local machine. If you prefer a simple solution, sign up for a Redis free account and create a database by following the instructions listed on their <a href="https://redis.io/docs/latest/operate/oss_and_stack/install/">website</a>. Nevertheless, all you want for this step is a Redis host, port, and password.</p>
+<p>We&#x27;re all set to take our first step. To help us understand, let&#x27;s visualize what we&#x27;ve described so far.</p>
+<figure class="content-center">
+    <img src="../../../images/github-rag-gemini-redis/03-data-ingestion-pipeline.png" alt="Data Ingestion Pipeline" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="903" />
+    <figcaption class="caption">Data Ingestion Pipeline</figcaption>
+</figure>
+<p>Let&#x27;s see how we can build this. As a first step, we need to convert the given GitHub repository into a knowledge graph. When searching for a suitable library for this purpose, I found a few overcomplicated (For my use case) solutions. Therefore, I planned to build a more straightforward library for this use case. You can install it using <code translate="no" v-pre>pip install sourcegraph</code>. You can check the repository using the link below.</p>
+<p>
+<div class="mb-6 px-5 py-4 flex justify-between relative border border-base-border hover:border-base-border-hover rounded transition-colors duration-150">
+    <div class="flex items-center text-base-500">
+        <span class="inline-flex items-center justify-center leading-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0" width="20" height="20" viewBox="0 0 24 24" role="presentation" fill="currentColor"><path fill="none" d="M0 0h24v24H0z"/><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z"/></svg>
+        </span>
+        <span class="inline-block font-medium ml-2">GitHub - Ransaka/sourcegraph</span>
+    </div>
+    <div class="flex items-center text-xs text-gray-400 dark:text-dark-400">
+        <span>https://github.com/Ransaka/sourcegraph</span>
+    </div>
+    <a href="https://github.com/Ransaka/sourcegraph" target="_blank" class="absolute block inset-0"></a>
+</div>
+</p>
+<p>This Python library allows you to convert a given Python GitHub repository into a NetworkX graph. Its use is simple and requires only a few steps.</p>
+<p>Let&#x27;s jump into the coding part.</p>
+<div id="read-the-entire-code-base-and-store-it-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">import os
+import time
+from copy import deepcopy
+from typing import List
+from sourcegraph import Sourcegraph
+
+import numpy as np
+import redis
+import google.generativeai as genai
+from dotenv import load_dotenv
+from tqdm import tqdm
+
+from redis.commands.search.field import (
+    TagField,
+    TextField,
+    VectorField,
+)
+from redis.commands.search.indexDefinition import IndexDefinition, IndexType
+from redis.commands.search.query import Query
+
+load_dotenv()
+
+client = redis.Redis(
+    host=os.environ['REDIS_HOST'],
+    port=12305,
+    password=os.environ['REDIS_PASSWORD']
+)
+
+genai.configure(api_key=os.environ[&quot;GEMINI_API_KEY&quot;])
+
+generation_config = {
+    &quot;temperature&quot;: 1,
+    &quot;top_p&quot;: 0.95,
+    &quot;top_k&quot;: 64,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;response_mime_type&quot;: &quot;text/plain&quot;,
+}
+
+model = genai.GenerativeModel(
+    model_name=&quot;gemini-1.5-flash&quot;,
+    generation_config=generation_config,
+    system_instruction=&quot;You are optimized to generate accurate descriptions for given Python codes. When the user inputs the code, you must return the description according to its goal and functionality.  You are not allowed to generate additional details. The user expects at least 5 sentence-long descriptions.&quot;,
+)
+
+def fetch_data(url):
+    def get_description(code):
+        chat_session = model.start_chat(
+            history=[
+                {
+                    &quot;role&quot;: &quot;user&quot;,
+                    &quot;parts&quot;: [
+                        f&quot;Code: {code}&quot;,
+                    ],
+                },
+            ]
+        )
+        response = chat_session.send_message(&quot;INSERT_INPUT_HERE&quot;)
+
+        return response.text
+
+    gihub_repository = Sourcegraph(url)
+    gihub_repository.run()
+    data = dict(gihub_repository.node_data)
+    for key, value in tqdm(data.items()):
+        data[key]['description'] = get_description(value['definition'])
+        data[key]['uses'] = &quot;, &quot;.join(list(gihub_repository.get_dependencies(key)))
+    return data
+
+data = fetch_data(&quot;https://github.com/Ransaka/sinlib.git&quot;)</code></pre>
+</doc-codeblock></div>
+<p>After executing the above step, we have obtained a dataset with the below schema.</p>
+<div id="read-the-entire-code-base-and-store-it-code-3" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">{
+ 'type': 'class',
+ 'name': 'Romanizer',
+ 'definition': &quot;class Romanizer:\n\n    def __init__( ...&quot;,
+ 'file_name': 'romanize.py',
+ 'docstring': '',
+ 'description': 'The provided Python code defines a class named `Romanizer` ...',
+ 'uses': 'Tokenizer, load_char_mapper, load_default_vocab_map, process_text, remove_non_printable'
+}</code></pre>
+</doc-codeblock></div>
+<p>In the above code snippet, we did a bunch of things.</p>
+<ul>
+<li>We fetch the GitHub repository data.</li>
+<li>Generate descriptions for each code piece.</li>
+<li>Mapped each function&#x27;s dependencies and stored them as JSON objects.</li>
+</ul>
+<p>Okay, our next goal is to build a pipeline to,</p>
+<ul>
+<li>Store these data in the database</li>
+<li>Retrieve data relevant to user queries.</li>
+</ul>
+<p>Let&#x27;s dive into that. First, we must implement a step to store data in the database. After that, we can add an embedding field to the records. Finally, we need to add indexes to search for elements from the database. One of the searchable fields should be the embedding field we have planned above. As with other vector searches, we must specify the indexing algorithm here. Since we are dealing with a relatively small dataset, I am picking the indexing method as <em>FLAT</em> here in vector search.</p>
+<p>Let&#x27;s replicate the same with codes quickly.</p>
+<div id="read-the-entire-code-base-and-store-it-code-4" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">import os
+from typing import List
+import numpy as np
+import redis
+import google.generativeai as genai
+from dotenv import load_dotenv
+from tqdm import tqdm
+
+from redis.commands.search.field import (
+    TagField,
+    TextField,
+    VectorField,
+)
+from redis.commands.search.indexDefinition import IndexDefinition, IndexType
+from redis.commands.search.query import Query
+
+INDEX_NAME = &quot;idx:codes_vss&quot;
+
+def get_embeddings(content: List):
+    return genai.embed_content(model='models/text-embedding-004', content=content)['embedding']
+
+def ingest_data(data):
+    pipeline = client.pipeline()
+    for i, code_metadata in enumerate(data.values(), start=1):
+        redis_key = f&quot;code:{i:03}&quot;
+        pipeline.json().set(redis_key, &quot;$&quot;, code_metadata)
+    _ = pipeline.execute()
+    keys = sorted(client.keys(&quot;code:*&quot;))
+    defs = client.json().mget(keys, &quot;$.definition&quot;)
+    descs = client.json().mget(keys, &quot;$.description&quot;)
+    embed_inputs = []
+
+    for i in range(1, len(keys)+1):
+        embed_inputs.append(
+            f&quot;&quot;&quot;{defs[i-1][0]}\n\n{descs[i-1][0]}&quot;&quot;&quot;
+        )
+    embeddings = get_embeddings(embed_inputs)
+    VECTOR_DIMENSION = len(embeddings[0])
+    pipeline = client.pipeline()
+    for key, embedding in zip(keys, embeddings):
+        pipeline.json().set(key, &quot;$.embeddings&quot;, embedding)
+    pipeline.execute()
+
+    schema = (
+        TextField(&quot;$.name&quot;, no_stem=True, as_name=&quot;name&quot;),
+        TagField(&quot;$.type&quot;, as_name=&quot;type&quot;),
+        TextField(&quot;$.definition&quot;, no_stem=True, as_name=&quot;definition&quot;),
+        TextField(&quot;$.file_name&quot;, no_stem=True, as_name=&quot;file_name&quot;),
+        TextField(&quot;$.description&quot;, no_stem=True, as_name=&quot;description&quot;),
+        TextField(&quot;$.uses&quot;, no_stem=True, as_name=&quot;uses&quot;),
+        VectorField(
+            &quot;$.embeddings&quot;,
+            &quot;FLAT&quot;,
+            {
+                &quot;TYPE&quot;: &quot;FLOAT32&quot;,
+                &quot;DIM&quot;: VECTOR_DIMENSION,
+                &quot;DISTANCE_METRIC&quot;: &quot;COSINE&quot;,
+            },
+            as_name=&quot;vector&quot;,
+        ),
+    )
+    definition = IndexDefinition(prefix=[&quot;code:&quot;], index_type=IndexType.JSON)
+    _ = client.ft(INDEX_NAME).create_index(fields=schema, definition=definition)
+
+    info = client.ft(INDEX_NAME).info()
+    num_docs = info[&quot;num_docs&quot;]
+    indexing_failures = info[&quot;hash_indexing_failures&quot;]
+    print(f&quot;{num_docs} documents indexed with {indexing_failures} failures&quot;)</code></pre>
+</doc-codeblock></div>
+<p>Let&#x27;s check out the sample data beforehand. It will ensure that everything is as expected and that we are good to go with the rest of the processes.</p>
+<div id="read-the-entire-code-base-and-store-it-code-5" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">client.json().get(&quot;code:010&quot;)
+# {'type': 'function',
+#  'name': 'load_default_vocab_map',
+#  'definition': &quot;def load_default_vocab_map():\n    ...&quot;,
+#  'file_name': 'preprocessing.py',
+#  'docstring': '',
+#  'description': 'The `load_default_vocab_map()` function is responsible for ...',
+#  'uses': '',
+#  'embeddings': [0.0044830255,
+#   -0.007266335,
+#   -0.012937576,
+#  ...
+#   -0.003363073]}</code></pre>
+</doc-codeblock></div>
+<p>Everything is going as planned; we&#x27;re in a safe area. Let&#x27;s proceed.</p>
+<p>Our next objective should be to build a mechanism to retrieve relevant documents based on the given issues. In other words, we have to implement vector search capability there. Let&#x27;s add that piece of code as well.</p>
+<div id="read-the-entire-code-base-and-store-it-code-6" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">def get_related_functions(query: str) -&gt; str:
+    &quot;&quot;&quot;
+    Perform a vector similarity search and retrieve related functions.
+
+    Args:
+        query (str): The input query to encode.
+
+    Returns:
+        str: A formatted string containing details of related functions.
+    &quot;&quot;&quot;
+    vector_search_query = (
+        Query('(*)=&gt;[KNN 2 @vector $query_vector AS vector_score]')
+        .sort_by('vector_score')
+        .return_fields('vector_score', 'id', 'name', 'definition', 'file_name', 'type', 'uses')
+        .dialect(2)
+    )
+
+    encoded_query = get_embeddings(query)
+    vector_params = {
+        &quot;query_vector&quot;: np.array(encoded_query, dtype=np.float32).tobytes()
+    }
+
+    # Perform initial vector search
+    result_docs = client.ft(INDEX_NAME).search(vector_search_query, vector_params).docs
+
+    return result_docs</code></pre>
+</doc-codeblock></div>
+<p>In the code above, we first calculate text embeddings for a given user query. Then, we perform a KNN search over the elements in the database. In KNN, you could also define a search range. You can accomplish that using the code below.</p>
+<div id="read-the-entire-code-base-and-store-it-code-7" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">def get_embeddings(content: List):
+    return genai.embed_content(model='models/text-embedding-004', content=content)['embedding']
+
+query = [&quot;Training a new tokenizer takes a lot of time to complete. Also, memory consumption seems pretty high.&quot;]
+encoded_queries = get_embeddings(query)
+
+vector_search_query_with_range = (
+    Query(&quot;@vector:[VECTOR_RANGE $range $query_vector]=&gt;{$YIELD_DISTANCE_AS: score}&quot;)
+    .sort_by('score')
+    .return_fields('score', 'id', 'name', 'definition', 'file_name', 'type', 'uses')
+    .dialect(2)
+)
+
+client.ft(INDEX_NAME).search(
+    vector_search_query_with_range,
+    {
+        'query_vector': np.array(encoded_queries[0], dtype=np.float32).tobytes(),
+        'range': 1.0
+    }
+).docs
+
+# [Document {'id': 'code:002', 'payload': None, 'score': '0.402300059795', 'name': 'Tokenizer', 'definition': 'class Tokenizer:\n\n    ...', 'file_name': 'tokenizer.py', 'type': 'class', 'uses': 'process_text, load_default_vocab_map'},
+#  Document {'id': 'code:004', 'payload': None, 'score': '0.467481791973', 'name': 'load_tokenizer', 'definition': 'def load_tokenizer():\n    ...', 'file_name': 'dataset_utils.py', 'type': 'function', 'uses': 'Tokenizer, process_text, load_default_vocab_map'},
+#  Document {'id': 'code:006', 'payload': None, 'score': '0.49214309454', 'name': 'load_transliterator_model', 'definition': 'def load_transliterator_model():\n    ...', 'file_name': 'model_utils.py', 'type': 'function', 'uses': 'Tokenizer, detect_device, load_default_vocab_map, process_text, BiLSTMTranslator, load_tokenizer'},
+#  Document {'id': 'code:007', 'payload': None, 'score': '0.499140918255', 'name': 'inference', 'definition': 'def inference(model, tokenizer, input_text):\n    ...', 'file_name': 'model_utils.py', 'type': 'function', 'uses': 'detect_device'},
+# ]</code></pre>
+</doc-codeblock></div>
+<p>Note the score attribute in each document we retrieved. It represents the distance to the provided query. The lower the distance, the more relevant the documents are. With that step, we completed the first component of our coding assistant.</p>
+<h2 id="building-retrieval-pipeline-and-integrate-with-llm">Building Retrieval Pipeline and Integrate with LLM</h2>
+<p>In this step, we must combine a previously built data store with a large language model. The ideal workflow can then be split into two steps.</p>
+<ul>
+<li>The user asks questions; the retrieval pipeline retrieves related code snippets and draft prompts to feed LLM.</li>
+<li>Based on prompts, LLM generates responses. The application front end sends these responses back to the user.</li>
+</ul>
+<p>For better clarity, let&#x27;s visualize the steps we discussed earlier.</p>
+<figure class="content-center">
+    <img src="../../../images/github-rag-gemini-redis/04-retrieval-flow.png" alt="The user asks a question, and then the retrieval pipeline fetches the required data and sends it to the application. The application compiles the codes, drafts a prompt, and sends it back to LLM. Afterward, the LLM response is delivered to the user." class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="829" />
+    <figcaption class="caption">The user asks a question, and then the retrieval pipeline fetches the required data and sends it to the application. The application compiles the codes, drafts a prompt, and sends it back to LLM. Afterward, the LLM response is delivered to the user.</figcaption>
+</figure>
+<p>That&#x27;s quite a lot of work. First, we must find a suitable LLM orchestration framework, so I am picking Haystack <a href="https://medium.com/towards-data-science/using-llama-3-for-building-ai-agents-7e74f79d1ccc">this time</a>, too.</p>
+<p>I am expanding our previous vector search function to meet the requirements described above first point.</p>
+<div id="building-retrieval-pipeline-and-integrate-with-llm-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">def draft_prompt(query: str) -&gt; str:
+    &quot;&quot;&quot;
+    Perform a vector similarity search and retrieve related functions.
+
+    Args:
+        query (str): The input query to encode.
+
+    Returns:
+        str: A formatted string containing details of related functions.
+    &quot;&quot;&quot;
+    INDEX_NAME = &quot;idx:codes_vss&quot;
+
+    vector_search_query = (
+        Query('(*)=&gt;[KNN 2 @vector $query_vector AS vector_score]')
+        .sort_by('vector_score')
+        .return_fields('vector_score', 'id', 'name', 'definition', 'file_name', 'type', 'uses')
+        .dialect(2)
+    )
+
+    encoded_query = get_embeddings(query)
+    vector_params = {
+        &quot;query_vector&quot;: np.array(encoded_query, dtype=np.float32).tobytes()
+    }
+
+    result_docs = client.ft(INDEX_NAME).search(vector_search_query, vector_params).docs
+
+    related_items: List[str] = []
+    dependencies: List[str] = []
+    for doc in result_docs:
+        related_items.append(doc.name)
+        dependencies.extend(use for use in doc.uses.split(&quot;, &quot;) if use)
+    dependencies = list(set(dependencies) - set(related_items))
+
+    def get_query(item_list):
+        return Query(f&quot;@name:({' | '.join(item_list)})&quot;).return_fields(
+            'id', 'name', 'definition', 'file_name', 'type'
+        )
+
+    related_docs = client.ft(INDEX_NAME).search(get_query(related_items)).docs
+    dependency_docs = client.ft(INDEX_NAME).search(get_query(dependencies)).docs
+
+    def format_doc(doc):
+        return (
+            f&quot;{'*' * 28} CODE SNIPPET {doc.id} {'*' * 28}\n&quot;
+            f&quot;* Name: {doc.name}\n&quot;
+            f&quot;* File: {doc.file_name}\n&quot;
+            f&quot;* {doc.type.capitalize()} definition:\n&quot;
+            f&quot;```python\n{doc.definition}\n```\n&quot;
+        )
+
+    formatted_results_main = [format_doc(doc) for doc in related_docs]
+    formatted_results_support = [format_doc(doc) for doc in dependency_docs]
+
+    return (
+        f&quot;User Question: {query}\n\n&quot;
+        f&quot;{'USE BELOW CODES TO ANSWER USER QUESTIONS.'}\n&quot;
+        f&quot;{'\n\n'.join(formatted_results_main)}&quot;
+        f&quot;{'SOME SUPPORTING FUNCTIONS AND CLASS YOU MAY WANT.'}\n&quot;
+        f&quot;{'\n\n'.join(formatted_results_support)}&quot;
+    )</code></pre>
+</doc-codeblock></div>
+<p>Okay, let&#x27;s try out what we have just built.</p>
+<div id="building-retrieval-pipeline-and-integrate-with-llm-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">query = &quot;Training new tokenizer takes a lot time to complete. Also memory consumption seems pretty high&quot;
+prompt = draft_prompt(query)
+print(prompt)
+# User Question: Training new tokenizer takes a lot time to complete. Also memory consumption seems pretty high
+
+# USE BELOW CODES TO ANSWER USER QUESTIONS.
+# **************************** CODE SNIPPET code:004 ****************************
+# * Name: load_tokenizer
+# * File: dataset_utils.py
+# * Function definition:
+# ```python
+# def load_tokenizer():
+#     tokenizer = Tokenizer(max_length=MAX_LENGTH)
+#     tokenizer.load_from_pretrained(DUMMY_FILE_NAME)
+#     return tokenizer
+# ```
+
+# **************************** CODE SNIPPET code:002 ****************************
+# * Name: Tokenizer
+# * File: tokenizer.py
+# * Class definition:
+# ```python
+# class Tokenizer:</code></pre>
+</doc-codeblock></div>
+<p>The next step is to provide this prompt to LLM and get a response from LLM. Let&#x27;s use the Haystack framework to streamline this process. One of the tricky points here is to convert the above <code translate="no" v-pre>draft_prompt</code> function into the Haystack component. Let&#x27;s see how we can implement that.</p>
+<h2 id="building-a-retriever-component-and-prompt-template">Building a retriever component and prompt template</h2>
+<div id="building-a-retriever-component-and-prompt-template-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">from haystack import Pipeline
+from haystack import component
+from haystack.utils import Secret
+from haystack.components.builders import PromptBuilder
+from haystack_integrations.components.generators.google_ai import GoogleAIGeminiGenerator
+
+# convert draft_prompt function as Haystack pipeline component
+@component
+class RedisRetreiver:
+    @component.output_types(context=str)
+    def run(self, query: str):
+        return {&quot;context&quot;: draft_prompt(query)}
+
+# Large language model
+gemini = GoogleAIGeminiGenerator(api_key=Secret.from_env_var(&quot;GEMINI_API_KEY&quot;), model='gemini-1.5-pro')
+
+# Prompt template with instructions
+template = &quot;&quot;&quot;
+You are a helpful agent optimized to resolve GitHub issues for your organization's libraries. Users will ask questions when they encounter problems with the code repository.
+You have access to all the necessary code for addressing these issues. 
+First, you should understand the user's question and identify the relevant code blocks. 
+Then, craft a precise and targeted response that allows the user to find an exact solution to their problem. 
+You must provide code snippets rather than just opinions.
+You should always assume user has installed this python package in their system and raised question raised while they are using the library.
+
+In addition to the above tasks, you are free to:
+ * Greet the user.
+ * [ONLY IF THE QUESTION IS INSUFFICIENT] Request additional clarity.
+ * Politely decline irrelevant queries.
+ * Inform the user if their query cannot be processed or accomplished.
+
+By any chance you should NOT,
+ * Ask or recommend user to use different library. Or code snipits related to other similar libraies.
+ * Provide inaccurate explnations.
+ * Provide sugestions without code examples.
+
+{{context}}
+&quot;&quot;&quot;
+
+prompt_builder = PromptBuilder(template=template)</code></pre>
+</doc-codeblock></div>
+<p>Perfect, now we have all the necessary components to finish our code assistant. Let&#x27;s define the steps and connections we require to connect these processes.</p>
+<div id="building-a-retriever-component-and-prompt-template-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">pipeline = Pipeline()
+pipeline.add_component(name=&quot;retriever&quot;, instance=RedisRetreiver())
+pipeline.add_component(&quot;prompt_builder&quot;, prompt_builder)
+pipeline.add_component(&quot;llm&quot;, gemini)
+pipeline.connect(&quot;retriever.context&quot;, &quot;prompt_builder&quot;)
+pipeline.connect(&quot;prompt_builder&quot;, &quot;llm&quot;)
+
+# Additionally we can plot the pipeline as well
+pipeline.draw(path='pipeline.png')</code></pre>
+</doc-codeblock></div>
+<p>Here&#x27;s the pipeline formation to ensure everything aligns with our intent.</p>
+<figure class="content-center">
+    <img src="../../../images/github-rag-gemini-redis/05-haystack-pipeline.png" alt="Haystack Pipeline" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="342" height="814" />
+    <figcaption class="caption">Haystack Pipeline</figcaption>
+</figure>
+<p>Now, we have a fully functional pipeline to handle user issues related to the target codebase. Let&#x27;s try asking a simple question.</p>
+<figure class="content-center">
+    <img src="../../../images/github-rag-gemini-redis/06-sample-response.png" alt="Response to Sample User Question" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="491" />
+    <figcaption class="caption">Response to Sample User Question</figcaption>
+</figure>
+<p>It worked as expected. Let&#x27;s wrap this up as a streamlit application as a final step.</p>
+<div id="building-a-retriever-component-and-prompt-template-code-3" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">import redis
+import os
+from dotenv import load_dotenv
+import google.generativeai as genai
+from typing import List
+import numpy as np
+from redis.commands.search.query import Query
+from haystack import Pipeline, component
+from haystack.utils import Secret
+from haystack_integrations.components.generators.google_ai import GoogleAIGeminiChatGenerator, GoogleAIGeminiGenerator
+from haystack.components.builders import PromptBuilder
+import streamlit as st
+from haystack.components.generators import OpenAIGenerator
+
+load_dotenv()
+
+# Initialize Streamlit app
+st.title(&quot;Code Assistant Chat&quot;)
+
+# Initialize session state for chat history
+if &quot;messages&quot; not in st.session_state:
+    st.session_state.messages = []
+
+# Display chat messages
+for message in st.session_state.messages:
+    with st.chat_message(message[&quot;role&quot;]):
+        st.markdown(message[&quot;content&quot;])
+
+genai.configure(api_key=os.environ[&quot;GEMINI_API_KEY&quot;])
+
+client = redis.Redis(
+    host=os.environ['REDIS_HOST'],
+    port=12305,
+    password=os.environ['REDIS_PASSWORD']
+)
+
+generation_config = {
+    &quot;temperature&quot;: 1,
+    &quot;top_p&quot;: 0.95,
+    &quot;top_k&quot;: 64,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;response_mime_type&quot;: &quot;text/plain&quot;,
+}
+
+model = genai.GenerativeModel(
+    model_name=&quot;gemini-1.5-flash&quot;,
+    generation_config=generation_config,
+    system_instruction=&quot;You are optimized to generate accurate descriptions for given Python codes. When the user inputs the code, you must return the description according to its goal and functionality.  You are not allowed to generate additional details. The user expects at least 5 sentence-long descriptions.&quot;,
+)
+
+gemini = GoogleAIGeminiGenerator(api_key=Secret.from_env_var(&quot;GEMINI_API_KEY&quot;), model='gemini-1.5-flash')
+
+def get_embeddings(content: List):
+    return genai.embed_content(model='models/text-embedding-004', content=content)['embedding']
+
+
+def draft_prompt(query: str) -&gt; str:
+    &quot;&quot;&quot;
+    Perform a vector similarity search and retrieve related functions.
+
+    Args:
+        query (str): The input query to encode.
+
+    Returns:
+        str: A formatted string containing details of related functions.
+    &quot;&quot;&quot;
+    INDEX_NAME = &quot;idx:codes_vss&quot;
+
+    vector_search_query = (
+        Query('(*)=&gt;[KNN 2 @vector $query_vector AS vector_score]')
+        .sort_by('vector_score')
+        .return_fields('vector_score', 'id', 'name', 'definition', 'file_name', 'type', 'uses')
+        .dialect(2)
+    )
+
+    encoded_query = get_embeddings(query)
+    vector_params = {
+        &quot;query_vector&quot;: np.array(encoded_query, dtype=np.float32).tobytes()
+    }
+
+    result_docs = client.ft(INDEX_NAME).search(vector_search_query, vector_params).docs
+
+    related_items: List[str] = []
+    dependencies: List[str] = []
+    for doc in result_docs:
+        related_items.append(doc.name)
+        if doc.uses:
+            dependencies.extend(use for use in doc.uses.split(&quot;, &quot;) if use)
+
+    dependencies = list(set(dependencies) - set(related_items))
+
+    def get_query(item_list):
+        return Query(f&quot;@name:({' | '.join(item_list)})&quot;).return_fields(
+            'id', 'name', 'definition', 'file_name', 'type'
+        )
+
+    related_docs = client.ft(INDEX_NAME).search(get_query(related_items)).docs
+    dependency_docs = client.ft(INDEX_NAME).search(get_query(dependencies)).docs
+
+    def format_doc(doc):
+        return (
+            f&quot;{'*' * 28} CODE SNIPPET {doc.id} {'*' * 28}\n&quot;
+            f&quot;* Name: {doc.name}\n&quot;
+            f&quot;* File: {doc.file_name}\n&quot;
+            f&quot;* {doc.type.capitalize()} definition:\n&quot;
+            f&quot;```python\n{doc.definition}\n```\n&quot;
+        )
+
+    formatted_results_main = [format_doc(doc) for doc in related_docs]
+    formatted_results_support = [format_doc(doc) for doc in dependency_docs]
+
+    return (
+        f&quot;User Question: {query}\n\n&quot;
+        f&quot;USE BELOW CODES TO ANSWER USER QUESTIONS.\n&quot;
+        f&quot;{chr(10).join(formatted_results_main)}\n\n&quot;
+        f&quot;SOME SUPPORTING FUNCTIONS AND CLASS YOU MAY WANT.\n&quot;
+        f&quot;{chr(10).join(formatted_results_support)}&quot;
+    )
+
+@component
+class RedisRetreiver:
+    @component.output_types(context=str)
+    def run(self, query: str):
+        return {&quot;context&quot;: draft_prompt(query)}
+
+# llm = GoogleAIGeminiGenerator(api_key=Secret.from_env_var(&quot;GEMINI_API_KEY&quot;), model='gemini-1.5-pro')
+llm = OpenAIGenerator()
+
+template = &quot;&quot;&quot;
+You are a helpful agent optimized to resolve GitHub issues for your organization's libraries. Users will ask questions when they encounter problems with the code repository.
+You have access to all the necessary code for addressing these issues. 
+First, you should understand the user's question and identify the relevant code blocks. 
+Then, craft a precise and targeted response that allows the user to find an exact solution to their problem. 
+You must provide code snippets rather than just opinions.
+You should always assume user has installed this python package in their system and raised question raised while they are using the library.
+
+In addition to the above tasks, you are free to:
+ * Greet the user.
+ * [ONLY IF THE QUESTION IS INSUFFICIENT] Request additional clarity.
+ * Politely decline irrelevant queries.
+ * Inform the user if their query cannot be processed or accomplished.
+
+By any chance you should NOT,
+ * Ask or recommend user to use different library. Or code snipits related to other similar libraies.
+ * Provide inaccurate explnations.
+ * Provide sugestions without code examples.
+
+{{context}}
+&quot;&quot;&quot;
+
+prompt_builder = PromptBuilder(template=template)
+
+pipeline = Pipeline()
+pipeline.add_component(name=&quot;retriever&quot;, instance=RedisRetreiver())
+pipeline.add_component(&quot;prompt_builder&quot;, prompt_builder)
+pipeline.add_component(&quot;llm&quot;, llm)
+pipeline.connect(&quot;retriever.context&quot;, &quot;prompt_builder&quot;)
+pipeline.connect(&quot;prompt_builder&quot;, &quot;llm&quot;)
+
+
+if prompt := st.chat_input(&quot;What's your question?&quot;):
+    st.session_state.messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt})
+    with st.chat_message(&quot;user&quot;):
+        st.markdown(prompt)
+
+    with st.chat_message(&quot;assistant&quot;):
+        response_placeholder = st.empty()
+        response_placeholder.markdown(&quot;Thinking...&quot;)
+
+        try:
+            response = pipeline.run({&quot;retriever&quot;: {&quot;query&quot;: prompt}})
+            llm_response = response[&quot;llm&quot;][&quot;replies&quot;][0]
+
+            response_placeholder.markdown(llm_response)
+            st.session_state.messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: llm_response})
+        except Exception as e:
+            response_placeholder.markdown(f&quot;An error occurred: {str(e)}&quot;)
+
+if st.button(&quot;Clear Chat History&quot;):
+    st.session_state.messages = []
+    st.experimental_rerun()
+
+with st.expander(&quot;See Chat History&quot;):
+    st.markdown(st.session_state.messages)</code></pre>
+</doc-codeblock></div>
+<figure class="content-center">
+    <img src="../../../images/github-rag-gemini-redis/07-streamlit-ui.png" alt="Our Assistant UI" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="1242" />
+    <figcaption class="caption">Our Assistant UI</figcaption>
+</figure>
+<p>I have hosted this code repository in a HuggingFace space so that you can also try the application there.</p>
+<p>
+<div class="mb-6 px-5 py-4 flex justify-between relative border border-base-border hover:border-base-border-hover rounded transition-colors duration-150">
+    <div class="flex items-center text-base-500">
+        <span class="inline-flex items-center justify-center leading-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0" width="20" height="20" viewBox="0 0 24 24" role="presentation" fill="currentColor"><path fill="none" d="M0 0h24v24H0z"/><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z"/></svg>
+        </span>
+        <span class="inline-block font-medium ml-2">Hugging Face Space - Code Assistant</span>
+    </div>
+    <div class="flex items-center text-xs text-gray-400 dark:text-dark-400">
+        <span>https://huggingface.co/spaces/Ransaka/Code-Assistant</span>
+    </div>
+    <a href="https://huggingface.co/spaces/Ransaka/Code-Assistant" target="_blank" class="absolute block inset-0"></a>
+</div>
+</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>In this tutorial, I aimed to guide the readers through building a code assistant application powered by a large language model. During the testing phase, I noticed some issues. For the reader&#x27;s concern, I am adding those known limitations here.</p>
+<ul>
+<li>Chat memory can be appropriately handled in the pipeline steps. In the current implementation, if you ask a follow-up question, this agent won&#x27;t be able to recognize the context properly. Therefore, you can try a few possible ways to overcome this challenge. You could try adding memory into the pipeline using custom <a href="https://docs.haystack.deepset.ai/reference/routers-api">routing</a> in the application or a combination of both.</li>
+<li>Even for simple greetings, the current implementation will run whole pipeline steps (including the retriever step) to generate an answer (a simple greeting message). I see that as a resource abuse. A suitable workaround would be <a href="https://docs.haystack.deepset.ai/reference/routers-api">to add a custom route</a> to classify queries and add necessary steps to the pipeline.</li>
+<li>The current pipeline is only suitable for Python GitHub repositories. For repositories in other languages, the reader may want some workaround with data fetching steps.</li>
+</ul>
+<p><em>All images, unless otherwise noted, are by the author.</em></p>
+<h2 id="resources">Resources</h2>
+<ul>
+<li>All codes related to this tutorial can be accessed via <a href="https://github.com/Ransaka/code_assistant">this GitHub repository</a>.</li>
+<li>The GitHub repository used for data fetching can be seen in <a href="https://github.com/Ransaka/sinlib">this link</a>.</li>
+<li>I found <a href="https://redis.io/learn/howtos/solutions/vector/getting-started-vector">this Redis helpful resource</a> for someone with minimal knowledge of Redis vector search.</li>
+</ul>
+<p><em>This article was originally published in <a href="https://medium.com/data-science/building-llm-powered-coding-assitant-for-github-rag-with-gemini-and-redis-b88beeb42f2d">TDS Archive</a> on Medium.</em></p>
+
+                <div id="retype-tags" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-6 mb-6 clear-both">
+                    <span>
+                        <a href="../../../tags/">
+                            <svg class="inline-block -mb-px mr-1.5 text-body-link hover:text-body-link-hover" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" overflow="visible" fill="currentColor"><g><path d="M21.3 9.88l-8.59-8.59C12.52 1.11 12.27 1 12 1H2c-.55 0-1 .45-1 1v10c0 .27.11.52.29.71l8.59 8.58c.57.57 1.32.88 2.12.88s1.55-.31 2.12-.88l7.17-7.17a3.009 3.009 0 00.01-4.24zm-1.42 2.82l-7.17 7.17c-.39.39-1.02.39-1.42 0L3 11.59V3h8.59l8.29 8.29c.39.39.39 1.03 0 1.41z" /><path d="M7.01 6C6.45 6 6 6.45 6 7s.45 1 1 1 1-.45 1-1-.44-1-.99-1z" /></g></svg>
+                        </a>
+                        <span class="mr-2"><a href="../../../tags/rag/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>rag</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/gemini/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>gemini</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/redis/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>redis</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/haystack/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>haystack</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/llm/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>llm</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/github/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>github</span>
+                </a></span>
+                    </span>
+                
+                </div>
+
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../ransakas-blog/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Building a Multi-​Agent Application to Interact with Google Products</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../ransakas-blog/ai-agents-llms/building-ai-agent-with-llama-3/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Using Llama 3 for Building AI Agents</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis", level: 3, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/ransakas-blog/ai-agents-llms/building-llm-powered-coding-assistant-for-github.md" }</script>
+</body>
+</html>
