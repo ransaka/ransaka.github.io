@@ -1,6 +1,6 @@
 # Visualizing CNN Features with Activation Maximization
 
-![Activation Maps](../Images/activation-maximization/banner.png)
+![Activation Maps](../../Images/activation-maximization/banner.png)
 
 Convolutional Neural Networks (CNNs) have achieved remarkable success in computer vision tasks. However, they are often treated as "black boxes." We know they learn hierarchical features – simple edges and textures in early layers, more complex object parts in deeper layers – but what exactly does a specific neuron "look for"? Feature Visualization, specifically through **Activation Maximization**, provides a powerful technique to answer this question.
 
@@ -298,10 +298,10 @@ def visualize_channel(
 The final generated image represents a stimulus that strongly excites the chosen neuron.
 *   **Early Layers:** Expect simple patterns like oriented edges, specific colors, or basic textures.
 
-![Feature Maps from Early Layers](../Images/activation-maximization/early-layers.png)
+![Feature Maps from Early Layers](../../Images/activation-maximization/early-layers.png)
 *   **Deeper Layers:** Expect more complex textures, patterns resembling object parts (eyes, fur, wheels, structures), or even combinations of features.
 
-![Feature Maps from Deeper Layers](../Images/activation-maximization/deeper-layers.png)
+![Feature Maps from Deeper Layers](../../Images/activation-maximization/deeper-layers.png)
 
 By visualizing different neurons across different layers, we gain valuable insights into the hierarchical feature representations learned by the CNN.
 

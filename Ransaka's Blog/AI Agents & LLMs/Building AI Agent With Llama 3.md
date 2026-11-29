@@ -2,20 +2,21 @@
 title: "Using Llama 3 for Building AI Agents"
 description: "How to use llama 3 for building AI Agents"
 canonical: "https://medium.com/towards-data-science/using-llama-3-for-building-ai-agents-7e74f79d1ccc"
+templating: false
 ---
 
 >Comprehensive guide to building AI Agents with Llama 3 function calling capabilities.
 
-![Image by Author via Canva](<../Images/ai-agents/Untitled design (3).png>)
+![Image by Author via Canva](../../Images/ai-agents/cover.png)
 
 ## Introduction
 Imagine you want to buy something. You visit an e-commerce website and use the search option to find what you want. Maybe you have multiple items to buy, so the process isn’t very efficient. Now consider this scenario: open an application, describe what you want in plain English, and press enter. You don't have to worry about searching and price comparisons because the application handles it automatically for you. Pretty cool, right? That’s exactly what we’ll build in this tutorial.
 
 Let’s look at some examples first.
 
-![User asking multiple products at once](../Images/ai-agents/example1.png)
+![User asking multiple products at once](../../Images/ai-agents/example1.png)
 
-![User is asking for the most cost-effective purchase he/she can make.](../Images/ai-agents/example2.png)
+![User is asking for the most cost-effective purchase he/she can make.](../../Images/ai-agents/example2.png)
 
 
 Alright, let’s bring life to this application. We’re going to use Meta’s Llama 3 model with function calling capability. However, this can also be accomplished using the 3.1 models. According to [Meta’s announcement](https://ai.meta.com/blog/meta-llama-3-1/), the 3.1 models can use tools and functions more effectively.
@@ -24,7 +25,7 @@ Alright, let’s bring life to this application. We’re going to use Meta’s L
 
 I will use Groq Cloud, specifically their model for this article. The initial workflow of this application should consist of an embedding model, a retriever, and two major tools for handling user purchase interests and cost-related concerns. In summary, we need something similar to what we've described in the diagram below.
 
-![Architecture Diagram](../Images/ai-agents//architecture.webp)
+![Architecture Diagram](../../Images/ai-agents/architecture.webp)
 
 Now we have to use an LLM orchestration framework. For that, I am picking my all-time favourite, [Haystack](https://haystack.deepset.ai/).
 
@@ -85,7 +86,7 @@ Great, we’ve completed the first step of our AI agent application. Now it’s 
 
 >User Query: I want to buy a camping boot, an charcoal and google pixel 9 back cover. Let’s understand our ideal workflow for product identifier function.
 
-![Workflow of product_identifier_function](../Images/ai-agents//flow1.webp)
+![Workflow of product_identifier_function](../../Images/ai-agents/flow1.webp)
 
 First, we need to create a tool for analyzing user queries and identifying user-interested products. We can build such a tool using code snippets below.
 
@@ -117,7 +118,7 @@ product_identifier.connect("prompt_builder", "llm")
 
 Okay, now we have completed half of our first function, now it’s time to complete the function by adding the RAG pipeline.
 
-![Workflow of product_identifier_function](../Images/ai-agents//flow2.webp)
+![Workflow of product_identifier_function](../../Images/ai-agents/flow2.webp)
 
 ## Creating RAG Pipeline
 
@@ -189,7 +190,7 @@ def product_identifier_func(query: str):
     return results
 ```
 
-![Workflow of product_identifier_function](../Images/ai-agents//flow3.webp)
+![Workflow of product_identifier_function](../../Images/ai-agents/flow3.webp)
 
 With that, we have completed our first tool for the agent. Let’s see whether it works as expected.
 
@@ -333,7 +334,7 @@ pprint(response)
 
 With that, we have completed about 90% of our work.
 
-![You almost there](../Images/ai-agents//progress.webp)
+![You almost there](../../Images/ai-agents/progress.webp)
 
 ---
 One thing you probably noticed in the above response is that tool calls are enclosed using the XML tag `<tool_call>`. Therefore, we have to build some mechanism to extract the tool_call object.

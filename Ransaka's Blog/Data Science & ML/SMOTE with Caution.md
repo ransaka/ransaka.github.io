@@ -56,7 +56,7 @@ plt.show()
 
 
     
-![png](../Images/SMOTE-with-Caution/output_4_0.png)
+![png](../../Images/SMOTE-with-Caution/output_4_0.png)
     
 
 
@@ -108,7 +108,7 @@ plt.show()
 
 
     
-![png](../Images/SMOTE-with-Caution/output_6_1.png)
+![png](../../Images/SMOTE-with-Caution/output_6_1.png)
     
 
 
@@ -188,7 +188,7 @@ model.fit(X_resampled,y_resampled)
 plot_confusion_matrix_and_roc(model,df_holdout)
 ```
 
-![png](../Images/SMOTE-with-Caution/output_8_1.png)
+![png](../../Images/SMOTE-with-Caution/output_8_1.png)
     
 
 
@@ -227,7 +227,7 @@ $$
 
 To incorporate class weights into this loss function, we can modify it as follows:
 
-![](../Images/SMOTE-with-Caution/cross-entropy-with-weights.webp)
+![](../../Images/SMOTE-with-Caution/cross-entropy-with-weights.webp)
 
 Now, when the model is trained, the loss for each example will be multiplied by the class weight for its class. It will cause the model to pay more attention to the minority class since its samples will significantly impact the loss function.
 
@@ -278,7 +278,7 @@ plot_confusion_matrix_and_roc(model,df_holdout)
 
 
     
-![png](../Images/SMOTE-with-Caution/output_14_0.png)
+![png](../../Images/SMOTE-with-Caution/output_14_0.png)
     
 
 

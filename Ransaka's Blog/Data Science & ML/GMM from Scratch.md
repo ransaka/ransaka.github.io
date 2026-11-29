@@ -1,3 +1,11 @@
+---
+title: "Gaussian Mixture Model Clearly Explained"
+description: "The only guide you need to learn everything about GMM: intuition, EM algorithm math, and Python implementation from scratch."
+date: 2023-01-11
+tags: [gmm, clustering, expectation-maximization, machine-learning, python]
+canonical: "https://medium.com/data-science/gaussian-mixture-model-clearly-explained-115010f7d4cf"
+---
+
 # Gaussian Mixture Model Clearly Explained
 ### _The only guide you need to learn everything about GMM_
 
@@ -18,8 +26,6 @@ Throughout this article, we will be covering the below points.
 
 ## How Gaussian Mixture Model (GMM) algorithm works — in plain English
 
-
-How Gaussian Mixture Model (GMM) algorithm works — in plain English
 As I have mentioned earlier, we can call GMM probabilistic KMeans because the starting point and training process of the KMeans and GMM are the same. However, KMeans uses a distance-based approach, and GMM uses a probabilistic approach. There is one primary assumption in GMM: the dataset consists of multiple Gaussians, in other words, a mixture of the gaussian.
 
 
@@ -58,7 +64,7 @@ plt.show()
 
 
     
-![png](images/GMM/output_6_0.png)
+![Mixtures of Gaussians](../../Images/gmm-from-scratch/01-multimodal-distribution.png)
     
 
 
@@ -99,7 +105,7 @@ plt.show()
 
 
     
-![png](images/GMM/output_9_0.png)
+![Multivariate normal distributions](../../Images/gmm-from-scratch/02-multivariate-normal.png)
     
 
 
@@ -135,19 +141,25 @@ __Step 02: Expectation Step (E step)__
 For each data point 𝑥𝑖:
 Calculate the probability that the data point belongs to cluster (𝑐) using the below equation. k is the number of distributions we are supposed to find.
 
-![images/eq1.png](images/GMM/eq1.png)
+$$
+r_{ic} = \frac{\pi_c N(x_i \mid \mu_c, \Sigma_c)}{\sum_{k=1}^{K} \pi_k N(x_i \mid \mu_k, \Sigma_k)}
+$$
 
-Where 𝜋_𝑐 is the mixing coefficient (sometimes called weight) for the Gaussian distribution c, which was initialized in the previous stage, and 𝑁(𝒙 | 𝝁,𝚺) describes the probability density function (PDF) of a Gaussian distribution with mean 𝜇 and covariance Σ with respect to data point x; We can denote it as below.
+Where $\pi_c$ is the mixing coefficient (sometimes called weight) for the Gaussian distribution $c$, which was initialized in the previous stage, and $N(x \mid \mu, \Sigma)$ describes the probability density function (PDF) of a Gaussian distribution with mean $\mu$ and covariance $\Sigma$ with respect to data point $x$; We can denote it as below.
 
-![eq2.png](images/GMM/eq2.png)
+$$
+N(x_i, \mu_c, \Sigma_c) = \frac{1}{(2\pi)^{\frac{n}{2}} |\Sigma_c|^{\frac{1}{2}}} \exp\left(-\frac{1}{2}(x_i - \mu_c)^T \Sigma_c^{-1} (x_i - \mu_c)\right)
+$$
 
-The E-step computes these probabilities using the current estimates of the model's parameters. These probabilities are typically referred to as the "responsibilities" of the Gaussian distributions. They are represented by the variables r_ic, where i is the index of the data point, and c is the index of the Gaussian distribution. The responsibility measures how much the c-th Gaussian distribution is responsible for generating the i-th data point. Conditional probability is used here, more specifically, Bayes theorem.
+The E-step computes these probabilities using the current estimates of the model's parameters. These probabilities are typically referred to as the "responsibilities" of the Gaussian distributions. They are represented by the variables $r_{ic}$, where $i$ is the index of the data point, and $c$ is the index of the Gaussian distribution. The responsibility measures how much the $c$-th Gaussian distribution is responsible for generating the $i$-th data point. Conditional probability is used here, more specifically, Bayes theorem.
 
-Let's take a simple example. Assume we have 100 data points and need to cluster them into two groups. We can write r_ic(i=20,c=1) as follows. Where i represents the data point's index, and c represents the index of the cluster we are considering.
+Let's take a simple example. Assume we have 100 data points and need to cluster them into two groups. We can write $r_{ic}(i=20, c=1)$ as follows. Where $i$ represents the data point's index, and $c$ represents the index of the cluster we are considering.
 
-Please note at the beginning, 𝜋_𝑐 initialized to equal for each cluster c = 1,2,3,..,k. In our case, 𝜋_1 = 𝜋_2 = 1/2.
+Please note at the beginning, $\pi_c$ initialized to equal for each cluster $c = 1,2,3,\dots,k$. In our case, $\pi_1 = \pi_2 = 1/2$.
 
-![image.png](images/GMM/image_3.png)
+$$
+r_{20,1} = \frac{\pi_1 N(x_{20} \mid \mu_1, \Sigma_1)}{\pi_1 N(x_{20} \mid \mu_1, \Sigma_1) + \pi_2 N(x_{20} \mid \mu_2, \Sigma_2)}
+$$
 
 The result of the E-step is a set of responsibilities for each data point and each Gaussian distribution in the mixture model. These responsibilities are used in the M-step to update the estimates of the model's parameters.
 
@@ -157,7 +169,13 @@ In this step, the algorithm uses the responsibilities of the Gaussian distributi
 
 The M-step updates the estimates of the parameters as follows:
 
-![equatios3.png](images/GMM/equatios3.png)
+$$
+\begin{aligned}
+(4) \quad \pi_c &= \frac{\sum_{i=1}^{m} r_{ic}}{m} \quad \text{; where } m \text{ represents the number of data points} \\[6pt]
+(5) \quad \mu_c &= \frac{\sum_{i=1}^{m} r_{ic} x_i}{\sum_{i=1}^{m} r_{ic}} \\[6pt]
+(6) \quad \Sigma_c &= \frac{\sum_{i=1}^{m} r_{ic} (x_i - \mu_c)^2}{\sum_{i=1}^{m} r_{ic}}
+\end{aligned}
+$$
 
 1. Update the πc (mixing coefficients) using equation 4 above.
 2. Update the μc using equation number 5 above.
@@ -176,13 +194,13 @@ Lots of ugly and complex equations, right? :)
 
 ### _Let’s summarize the above facts into one simple diagram,_
 
-![summary.png](images/GMM/summary.png)
+![Summary of EM steps of GMM](../../Images/gmm-from-scratch/03-em-summary.png)
 
 Don't worry; when it comes to coding, it will be one line per each equation. Let's start to implement GMM from scratch using Python.
 
 ## Implement GMM using Python from scratch.
 
-![animated_GMM new.gif](images/GMM/animated_GMM%20new.gif)
+![Animated GMM](../../Images/gmm-from-scratch/04-animated-gmm.gif)
 
 First thing first, let's create a fake dataset. In this section, I will implement GMM for the 1-D dataset.
 
@@ -240,7 +258,7 @@ plt.show()
 
 
     
-![png](images/GMM/output_39_0.png)
+![Original Distribution](../../Images/gmm-from-scratch/05-original-1d-distribution.png)
     
 
 
@@ -402,6 +420,6 @@ Alright, let's see how our handcrafted GMM performs.
 train_gmm(X,n_steps=30,plot_intermediate_steps_flag=True)
 ```
 
-![model traininng.png](images/GMM/model%20traininng.png)
+![Model training results](../../Images/gmm-from-scratch/06-model-training.png)
 
 In the above diagrams, red dashed lines represent the original distribution, while other graphs represent the learned distributions. After the 30th iteration, we can see that our model performed well on this toy dataset.

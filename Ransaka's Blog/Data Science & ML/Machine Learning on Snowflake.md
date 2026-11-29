@@ -6,14 +6,14 @@ tags: [snowflake, cloud, data engineering, machine learning]
 
 > Snowflake is one of the leading data platforms out there. In this article, we will explore the capabilities of its' snowpark python library.
 
-![Photo by Colin Lloyd on Unsplash](../Images/ml-on-snowflake/cover.jpeg)
+![Photo by Colin Lloyd on Unsplash](../../Images/ml-on-snowflake/cover.jpeg)
 
 Throughout this article, you will learn how to use,
 - snowpark-python functionalities for primary data preprocessing
 - Train and deploy machine learning models in Snowflake
 
 Define UDFs in a pythonic way and deploy them in snowflake
-![Topics covered in this article](../Images/ml-on-snowflake/overview.png)
+![Topics covered in this article](../../Images/ml-on-snowflake/overview.png)
 
 If you are willing to follow along with the tutorial, you should have an Anaconda integration-enabled snowflake account. Otherwise, you must sign up for a free snowflake trial account and configure it as described here.
 At first glance, snowpark is a machine learning and data science framework that offers the power of SQL within Python flexibility. Sometimes, this is similar to the Apache spark framework. However, this provides a pervasive framework for our machine learning and data science projects. Before trying anything in this article, you should establish a connection between python and Snowflake. You can refer to my code repo for code samples. Let's create a database connection.
@@ -123,7 +123,7 @@ snowpark_df.with_column('TARGET', F.when(F.col('CLASIFFICATION_FINAL')
 ```
 Let's see our target distribution.
 
-![Target distribution](../Images/ml-on-snowflake\target_dist.png)
+![Target distribution](../../Images/ml-on-snowflake/target_dist.png)
 
 ``` python 
 snowpark_df\
@@ -143,7 +143,7 @@ snowpark_df\
 plt.title("Age distribution",fontweight='semibold')
 plt.show()
 ```
-![Age distribution](../Images/ml-on-snowflake/age_dist.png)
+![Age distribution](../../Images/ml-on-snowflake/age_dist.png)
 
 Let's find the relationship between the Age variable and the target variable.
 
@@ -212,7 +212,7 @@ In this article, we will explore both methods above.
 
 ## Train the model locally, upload it to a stage and load it from the stage
 
-![Method 01](../Images/ml-on-snowflake/method1.png)
+![Method 01](../../Images/ml-on-snowflake/method1.png)
 
 First, we have to define the function for training the model locally.
 
@@ -363,7 +363,7 @@ limit
 
 This method will create a stored procedure for training the model and UDF for inferencing the model. You may refer to the diagram below for more insights.
 
-![Method 02](../Images/ml-on-snowflake/method2.png)
+![Method 02](../../Images/ml-on-snowflake/method2.png)
 
 Let's define the stored procedure. At first, we will implement the Python function, and we can convert it to the Snowflake stored procedure in later steps.
 
@@ -502,7 +502,7 @@ feature_coefficients\
 .bar(y='FeatImportance', figsize=(12,5))
 plt.show()
 ```
-![Feature importance](../Images/ml-on-snowflake/modeldisgonostics.png)
+![Feature importance](../../Images/ml-on-snowflake/modeldisgonostics.png)
 
 We can define the UDF as follows. This function is similar to the previous one.
 
