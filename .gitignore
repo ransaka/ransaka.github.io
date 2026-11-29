@@ -1,2 +1,5 @@
 .DS_Store
 Images/.DS_Store
+.agents/
+.retype/
+retype.manifest
