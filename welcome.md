@@ -14,6 +14,7 @@ Here I share notes from building production AI systems, agent evaluation harness
 
 ## Featured Writing
 
+[!card layout="vert" kicker="AI Agents & LLMs"](<./writing/AI Agents & LLMs/Why Enterprise AI Agents Need an Ontology.md>)
 [!card layout="vert" kicker="AI Agents & LLMs"](<./writing/AI Agents & LLMs/Why Multi-Tool AI Agents Become Inconsistent.md>)
 [!card layout="vert" kicker="AI Agents & LLMs"](<./writing/AI Agents & LLMs/Building a Multi-Agent Application to Interact with Google Products.md>)
 [!card layout="vert" kicker="AI Agents & LLMs"](<./writing/AI Agents & LLMs/Building LLM-Powered Coding Assistant for GitHub.md>)
