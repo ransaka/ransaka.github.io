@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RVTWV1VZXC"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RVTWV1VZXC');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849356419056">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits) | Ransaka Ravihara</title>
+    <meta name="title" content="Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits) | Ransaka Ravihara">
+    <meta name="description" content="A stakeholder guide to enterprise ontologies for AI agents: what an ontology is, how we got here from the 1990s Semantic Web, why NVIDIA Auto Ontology and Apache Ossie matter, and when you actually need one.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://ransaka.dev/writing/ai-agents-llms/why-enterprise-ai-agents-need-an-ontology/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ransaka.dev/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ransaka.dev/writing/ai-agents-llms/why-enterprise-ai-agents-need-an-ontology/">
+    <meta property="og:title" content="Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits) | Ransaka Ravihara">
+    <meta property="og:description" content="A stakeholder guide to enterprise ontologies for AI agents: what an ontology is, how we got here from the 1990s Semantic Web, why NVIDIA Auto Ontology and Apache Ossie matter, and when you actually need one.">
+    <meta property="og:image" content="https://ransaka.dev/images/auto-ontology-part-1/cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits) | Ransaka Ravihara">
+    <meta property="og:site_name" content="Ransaka Ravihara">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://ransaka.dev/writing/ai-agents-llms/why-enterprise-ai-agents-need-an-ontology/">
+    <meta name="twitter:title" content="Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits) | Ransaka Ravihara">
+    <meta name="twitter:description" content="A stakeholder guide to enterprise ontologies for AI agents: what an ontology is, how we got here from the 1990s Semantic Web, why NVIDIA Auto Ontology and Apache Ossie matter, and when you actually need one.">
+    <meta name="twitter:image" content="https://ransaka.dev/images/auto-ontology-part-1/cover.png">
+    <meta name="twitter:image:alt" content="Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits) | Ransaka Ravihara">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://ransaka.dev/writing/ai-agents-llms/why-enterprise-ai-agents-need-an-ontology.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
+    <link href="../../../resources/css/retype.css?v=4.6.0.849356419056" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849356419056" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849356419056" data-turbo-eval="false" defer></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://ransaka.dev/#person",
+          "name": "Ransaka Ravihara",
+          "alternateName": ["Ransaka"],
+          "url": "https://ransaka.dev/",
+          "jobTitle": "AI & Machine Learning Engineer",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Colombo School of Computing",
+            "url": "https://ucsc.cmb.ac.lk/"
+          },
+          "sameAs": [
+            "https://github.com/ransaka",
+            "https://www.linkedin.com/in/ransaka/",
+            "https://medium.com/@ransakaravihara",
+            "https://huggingface.co/Ransaka"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://ransaka.dev/#website",
+          "url": "https://ransaka.dev/",
+          "name": "Ransaka Ravihara",
+          "description": "Technical writing, open-source projects, and ML/AI engineering notes by Ransaka Ravihara.",
+          "author": {
+            "@id": "https://ransaka.dev/#person"
+          }
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://ransaka.dev/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../images/blog/age_dist.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">Ransaka Ravihara</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../writing/">Writing</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../projects/">Projects</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/ransaka" target="_blank">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.linkedin.com/in/ransaka/" target="_blank">LinkedIn</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../contact/">Contact</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../writing/">Writing</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../projects/">Projects</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/ransaka" target="_blank">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.linkedin.com/in/ransaka/" target="_blank">LinkedIn</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../contact/">Contact</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="why-enterprise-ai-agents-need-an-ontology-and-where-nvidia-auto-ontology-fits">Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits)</h1>
+<div class="-mt-3 mb-12 flex flex-wrap text-sm text-gray-400 dark:text-dark-350 items-center">
+    <div class="flex items-center shrink-0">Published&nbsp;<span>2026-11-30</span></div>
+</div>
+
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">A stakeholder guide to enterprise ontologies for AI agents: what an ontology is, how we got here from the 1990s Semantic Web, why NVIDIA Auto Ontology and Apache Ossie matter, and when you actually need one.</div>
+<blockquote>
+<p>Why &quot;confidently wrong&quot; AI answers are rarely a model problem, how automated semantic layers like NVIDIA Auto Ontology fix metric drift, and how leaders should evaluate whether they actually need one.</p>
+</blockquote>
+<figure class="content-center">
+    <img src="../../../images/auto-ontology-part-1/cover.png" alt="Why Enterprise AI Agents Need an Ontology" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2560" height="1440" />
+    <figcaption class="caption">Why Enterprise AI Agents Need an Ontology</figcaption>
+</figure>
+<h2 id="introduction-the-confidently-wrong-problem">Introduction: The &quot;Confidently Wrong&quot; Problem</h2>
+<p>Back in 2024, I wrote a tutorial on <a href="../ask-questions-from-a-database-with-openai-and-langchain/">asking questions from a SQL database using OpenAI and LangChain</a>. On a clean database with a handful of tables, wiring an LLM directly to SQL feels almost magical. You pass the schema, ask a question in plain English, and get an answer in seconds.</p>
+<p>Fast forward to building real enterprise AI assistants, and that magic fades quickly. In my previous article on <a href="../why-multi-tool-ai-agents-become-inconsistent/">why multi-tool AI agents become inconsistent</a>, I shared an example that kept coming up in production-scale experiments. An account lead asks one question about enterprise ARR and gets <strong>$420,000</strong>. Two minutes later, they ask for a quarterly pipeline breakdown and get <strong>$485,000</strong>.</p>
+<p>Both queries ran cleanly. Neither threw a syntax error. Both came back with polite, authoritative explanations.</p>
+<p>When that happens in front of an executive, nobody blames a subtle join filter or a date-window mismatch. They say, <em>&quot;The AI is hallucinating.&quot;</em> In reality, the model did its job reasonably well. The failure happened because your data warehouse knows <em>how</em> data is stored, not <em>what</em> your business means by &quot;enterprise ARR.&quot;</p>
+<p>If you are a CTO, VP of Data, or product leader deciding how to scale AI agents across company data, this distinction matters. Most organizations spent a decade aligning their BI dashboards so Finance and Sales stop arguing over numbers in Monday morning meetings. Dropping ungrounded AI agents directly onto raw tables quietly brings that exact problem back, only now at chat speed.</p>
+<p>This post is <strong>Part 1 of a 3-part series</strong> on <a href="https://github.com/NVIDIA/auto-ontology">NVIDIA Auto Ontology</a> and modern enterprise semantic layers:</p>
+<ul>
+<li><strong>Part 1 (This Article):</strong> Written for technology and data leaders. What an ontology actually is, where the idea came from, why you need one (and why bigger models will not save you), what changed recently with NVIDIA Auto Ontology and open standards like Apache Ossie and MCP, where this space is heading, and when you should skip it.</li>
+<li><strong>Part 2 (Architecture Deep Dive, coming soon):</strong> Written for data engineers and architects. Multi-service topology, the 3-pillar graph model, automated schema compilation, ReAct execution, and benchmark behavior.</li>
+<li><strong>Part 3 (Hands-On Build &amp; Eval, coming soon):</strong> Written for builders. Running Auto Ontology locally with Docker and <code translate="no" v-pre>uv</code>, certifying definitions in the UI, connecting MCP clients, and running SQL evaluation harnesses.</li>
+</ul>
+<p>Alright, enough context. Let&#x27;s strip away the buzzwords and get clear on what an ontology actually is.</p>
+<hr>
+<h2 id="what-is-an-ontology-in-plain-english">What Is an Ontology? (In Plain English)</h2>
+<p>If you look up &quot;ontology&quot; in computer science textbooks, you will quickly run into philosophy citations and XML diagrams. Forget those for a moment.</p>
+<p>In an enterprise AI system, <strong>an ontology is a shared, machine-readable map of how your business actually works.</strong></p>
+<p>Imagine onboarding a sharp new analyst on their first week. You would not just hand them read access to 200 Snowflake tables named <code translate="no" v-pre>fct_ord_rev</code> or <code translate="no" v-pre>dim_cust</code> and wish them luck. You would sit down and explain three things:</p>
+<ol>
+<li><strong>What your business nouns mean (Business Terms):</strong> What counts as an &quot;Active Customer,&quot; how an &quot;Enterprise Account&quot; is segmented, and which status codes represent a cancelled subscription versus a paused one.</li>
+<li><strong>How your core metrics are calculated (SQL Attributes):</strong> The exact, vetted formula for &quot;Net ARR&quot; or &quot;Gross Margin,&quot; including which refunds, pending quotes, or internal test accounts must be excluded.</li>
+<li><strong>How concepts connect cleanly (Relationships):</strong> Which join path safely connects <code translate="no" v-pre>customers</code> to <code translate="no" v-pre>invoices</code> through a bridge table without double-counting multi-line orders.</li>
+</ol>
+<blockquote>
+<p>Wait a minute. If we already have a data warehouse and a data catalog, why do we need yet another layer?</p>
+</blockquote>
+<p>This is the first question almost every engineering leader asks, and it is a fair one. The difference comes down to <strong>who the layer is built for</strong> and <strong>whether an AI agent can execute it deterministically</strong>.</p>
+<figure class="content-center">
+    <img src="../../../images/auto-ontology-part-1/01-schema-vs-dictionary-vs-ontology.png" alt="Schema vs. Data Dictionary vs. Active AI Ontology" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2400" height="1128" />
+    <figcaption class="caption">Schema vs. Data Dictionary vs. Active AI Ontology</figcaption>
+</figure>
+<p>A <strong>raw database schema</strong> is built for the storage engine. It enforces column types and primary keys, but it carries zero business context. A <strong>data catalog or dictionary</strong> improves on that for human analysts by storing wiki notes, table owners, and lineage tags. However, a wiki paragraph saying <em>&quot;Revenue equals billed amount minus refunds&quot;</em> is still passive prose. When an AI agent reads that sentence, it still has to guess which columns hold refunds, which currency conversion table applies, and whether pending contracts belong in the sum.</p>
+<p>An <strong>active AI ontology</strong> turns that prose into an executable contract. It binds the human term (<code translate="no" v-pre>Net ARR</code>), the exact SQL logic, and the verified join graph together so both humans and AI agents speak the exact same language.</p>
+<hr>
+<h2 id="when-did-it-start-four-eras-of-enterprise-ontologies">When Did It Start? Four Eras of Enterprise Ontologies</h2>
+<p>Ontologies are not a 2026 invention. In fact, the core idea is over thirty years old, and understanding why earlier attempts struggled explains why recent tools look so different.</p>
+<figure class="content-center">
+    <img src="../../../images/auto-ontology-part-1/02-ontology-evolution-timeline.png" alt="Four Eras of Enterprise Ontologies (1990s to 2026)" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2400" height="1204" />
+    <figcaption class="caption">Four Eras of Enterprise Ontologies (1990s to 2026)</figcaption>
+</figure>
+<h3 id="era-1-the-formal-semantic-web-1990s-to-2000s">Era 1: The Formal Semantic Web (1990s to 2000s)</h3>
+<p>In the early 1990s, computer scientist <a href="https://en.wikipedia.org/wiki/Tom_Gruber">Tom Gruber</a> gave the field its classic definition: an ontology is an <em>&quot;explicit specification of a conceptualization.&quot;</em> Out of that academic wave came <a href="https://en.wikipedia.org/wiki/Semantic_Web">Semantic Web</a> standards like <strong><a href="https://www.w3.org/RDF/">RDF</a></strong> and <strong><a href="https://www.w3.org/OWL/">OWL</a></strong>, backed by <a href="https://en.wikipedia.org/wiki/Tim_Berners-Lee">Tim Berners-Lee&#x27;s</a> vision of a machine-readable web.</p>
+<p>The formal logic was rock solid, and domains like healthcare, life sciences, and defense still rely on those foundations today. For typical fast-moving businesses, though, Era 1 had a brutal bottleneck: someone had to hand-author every class, property, and axiom in specialized tooling. Whenever a product team renamed a database column on a Friday afternoon, the ontology drifted out of date.</p>
+<h3 id="era-2-operational-ontologies--bi-semantic-layers-2010s-to-2023">Era 2: Operational Ontologies &amp; BI Semantic Layers (2010s to 2023)</h3>
+<p>In the 2010s, two practical camps emerged inside enterprises:</p>
+<ul>
+<li><strong>Operational ontologies</strong> (popularized by platforms like <a href="https://www.palantir.com/docs/foundry/ontology/overview">Palantir Foundry</a>) modeled real-world entities, decisions, and write-back actions directly across operations.</li>
+<li><strong>BI semantic layers</strong> (such as <a href="https://docs.cloud.google.com/looker/docs/what-is-lookml">LookML</a>, <a href="https://cube.dev/">Cube</a>, and later the <a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl">dbt Semantic Layer / MetricFlow</a>) standardized metrics so executive dashboards in Tableau, Looker, or Power BI would finally agree with each other.</li>
+</ul>
+<p>This solved dashboard consistency for human analysts. Still, maintaining thousands of lines of YAML or LookML by hand remained slow, and those layers were primarily built for pre-defined charts rather than open-ended conversational agents.</p>
+<h3 id="era-3-naive-llm-text-to-sql--tool-silos-2023-to-2025">Era 3: Naive LLM Text-to-SQL &amp; Tool Silos (2023 to 2025)</h3>
+<p>When modern LLMs arrived, many teams tried skipping semantic modeling altogether. The pitch was tempting: dump table DDLs into a prompt, add a few examples, or wrap 50 internal SQL queries as agent tools, and let the model figure it out.</p>
+<p>On a clean 3-table demo, it worked. On a real enterprise warehouse with legacy column names, overlapping metrics, and multiple business units, it hit a wall. Agents picked the wrong tools, invented plausible-looking joins, or hardcoded different filters across separate chat workflows.</p>
+<h3 id="era-4-automated-certified-ontologies-2026-onward">Era 4: Automated, Certified Ontologies (2026 Onward)</h3>
+<p>The shift happening right now combines Era 2&#x27;s governance rigor with Era 3&#x27;s AI automation. Instead of asking engineers to write thousands of lines of semantic config from a blank page, modern frameworks scan schemas, profile actual column values, inspect historical SQL logs, and <strong>draft the ontology automatically</strong>, then hand it to human domain experts to review, fix, and certify.</p>
+<hr>
+<h2 id="why-do-you-need-it-and-why-bigger-models-alone-wont-fix-it">Why Do You Need It? (And Why Bigger Models Alone Won&#x27;t Fix It)</h2>
+<p>A natural objection I hear from stakeholders goes like this:</p>
+<blockquote>
+<p>&quot;Models are getting smarter every six months. If we just upgrade to the next frontier reasoning model, won&#x27;t it figure out our database schema on its own?&quot;</p>
+</blockquote>
+<p>No. And the reason has nothing to do with model IQ.</p>
+<p>Suppose your company has two tables: <code translate="no" v-pre>billing_ledger</code> and <code translate="no" v-pre>crm_forecast</code>. Both tables have reasonable names. Both contain customer IDs and dollar figures. Neither table&#x27;s schema tells an outsider which one Finance recognizes for board reporting, whether <code translate="no" v-pre>pending = true</code> rows count toward quarterly ARR, or whether <code translate="no" v-pre>90-day rolling</code> or <code translate="no" v-pre>calendar quarter</code> is the official company rule.</p>
+<p>If you drop even the smartest human data scientist into a new company with zero documentation, they will make the exact same mistake. They will write clean SQL that compiles on the first try and hand you the wrong number.</p>
+<figure class="content-center">
+    <img src="../../../images/auto-ontology-part-1/03-confidently-wrong-vs-certified-ontology.png" alt="The Confidently Wrong Gap: Raw Schema vs. Certified Ontology" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2400" height="1880" />
+    <figcaption class="caption">The Confidently Wrong Gap: Raw Schema vs. Certified Ontology</figcaption>
+</figure>
+<p>There is a second, equally important failure mode: <strong>knowing when NOT to answer.</strong></p>
+<p>Without a semantic contract, an LLM asked <em>&quot;What was our customer NPS by region last month?&quot;</em> against a warehouse that does not store NPS survey scores may still look for a column vaguely named <code translate="no" v-pre>score</code> or <code translate="no" v-pre>rating</code> and compute an answer anyway. A proper ontology lets the agent run a coverage check <em>before</em> touching SQL, see that <code translate="no" v-pre>NPS</code> is not mapped to any certified attribute, and politely tell the user what is missing.</p>
+<p>For leadership teams, that turns an unreliable chat widget into an auditable system you can actually put in front of Finance, RevOps, or Operations.</p>
+<hr>
+<h2 id="recent-developments-nvidia-auto-ontology-and-the-2026-inflection-point">Recent Developments: NVIDIA Auto Ontology and the 2026 Inflection Point</h2>
+<p>Until recently, building a full semantic layer felt like an expensive multi-quarter platform migration. Several open developments in 2026 changed that calculus significantly.</p>
+<p>At <strong>GTC Berlin in October 2026</strong>, NVIDIA unveiled the <a href="https://blogs.nvidia.com/blog/enterprise-platforms-agent-toolkit/"><strong>Agent Knowledge Foundation</strong></a> as part of its open Agent Toolkit, partnering across major enterprise ecosystems including Snowflake, Databricks, Palantir, AWS, SAP, and ServiceNow. At the center of the structured-data story is <a href="https://github.com/NVIDIA/auto-ontology"><strong>NVIDIA Auto Ontology</strong></a>, an open-source framework released under the <strong>Apache 2.0 license</strong>.</p>
+<figure class="content-center">
+    <img src="../../../images/auto-ontology-part-1/04-nvidia-auto-ontology-lifecycle.png" alt="How NVIDIA Auto Ontology Works (High-Level Lifecycle)" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2400" height="1184" />
+    <figcaption class="caption">How NVIDIA Auto Ontology Works (High-Level Lifecycle)</figcaption>
+</figure>
+<p>Three pieces of this architecture are particularly relevant to decision-makers:</p>
+<h3 id="1-ai-drafts-it-humans-certify-it">1. AI Drafts It, Humans Certify It</h3>
+<p>Rather than forcing teams to start from empty YAML files, Auto Ontology connects to existing analytical stores (PostgreSQL, Snowflake, Databricks, BigQuery, ClickHouse, DuckDB), profiles actual data distributions, analyzes metadata and query patterns, and drafts the three-part semantic graph: <strong>Business Terms</strong>, <strong>SQL Attributes</strong>, and <strong>Relationships</strong>.</p>
+<p>Crucially, NVIDIA does not treat the AI-generated draft as blind truth. It ships with a web-based review and certification workflow so data stewards and business analysts can inspect conflicting definitions, test edge-case questions, and mark terms as <strong>certified</strong> before downstream agents ever touch them. According to <a href="https://developer.nvidia.com/topics/ai/agent-knowledge-foundation">NVIDIA&#x27;s engineering disclosures</a>, automating the discovery and drafting phase reduces manual ontology creation time by up to <strong>90%</strong>.</p>
+<h3 id="2-portability-via-apache-ossie-formerly-open-semantic-interchange">2. Portability via Apache Ossie (Formerly Open Semantic Interchange)</h3>
+<p>For any CTO, the biggest fear around semantic layers is vendor lock-in. If you spend six months defining your business logic inside one proprietary BI tool or AI vendor, moving later becomes painful.</p>
+<p>Auto Ontology addresses this directly by supporting <a href="https://ossie.apache.org/"><strong>Apache Ossie</strong></a> (originally launched as the <strong>Open Semantic Interchange</strong> or <strong>OSI</strong> by industry partners including Snowflake, Salesforce, and dbt Labs before entering the Apache Software Foundation incubator; specification on <a href="https://github.com/apache/ossie">GitHub</a>). Because Auto Ontology imports and exports semantic models in vendor-neutral Apache Ossie YAML, your certified business definitions stay portable across catalogs, warehouses, and agent stacks.</p>
+<h3 id="3-universal-read-only-agent-access-via-mcp">3. Universal Read-Only Agent Access via MCP</h3>
+<p>Instead of baking database prompts separately into Claude, Cursor, internal Slack bots, and custom Python workflows, Auto Ontology exposes the certified semantic layer over the <a href="https://modelcontextprotocol.io/"><strong>Model Context Protocol (MCP)</strong></a> alongside a CLI and REST API.</p>
+<p>And notice an important safety detail: the MCP interface is <strong>read-only</strong> by design. Agents call tools like <code translate="no" v-pre>check_readiness</code>, <code translate="no" v-pre>search_terms</code>, <code translate="no" v-pre>check_answerable</code>, and <code translate="no" v-pre>ask_question</code> to fetch vetted business logic and execute bounded queries, rather than mutating production definitions on the fly.</p>
+<h3 id="4-grounded-benchmark-reality">4. Grounded Benchmark Reality</h3>
+<p>In the repo and its companion <a href="https://github.com/NVIDIA/auto-ontology-eval"><code translate="no" v-pre>NVIDIA/auto-ontology-eval</code></a> harness, NVIDIA evaluates Auto Ontology on enterprise-grade Text-to-SQL benchmarks such as <a href="https://beaverbench.github.io/"><strong>BEAVER</strong></a> (<a href="https://arxiv.org/abs/2409.02038">paper</a>) and <a href="https://bird-interact.github.io/"><strong>BIRD-Interact</strong></a> (<a href="https://github.com/bird-bench/BIRD-Interact">GitHub</a>). Unlike clean academic datasets, BEAVER tests messy, real-world multi-table enterprise schemas where end-to-end execution accuracy across the industry is still tough (even top configurations sit well below 100%, with Auto Ontology configurations reaching leading scores such as 14.1% on full end-to-end BEAVER and 36.8 on BIRD-Interact).</p>
+<p>I actually appreciate seeing those honest numbers published openly. They reinforce a grounded engineering lesson: an ontology dramatically reduces semantic ambiguity and token waste, but complex enterprise analytics still requires human certification and systematic evaluation.</p>
+<hr>
+<h2 id="concrete-advantages-for-stakeholders-and-engineering-teams">Concrete Advantages for Stakeholders and Engineering Teams</h2>
+<p>When you put these pieces together, an ontology changes five very practical things for an organization:</p>
+<retype-table copy-text="| Area | Without an Ontology | With a Certified Ontology (e.g., Auto Ontology) |
+| :--- | :--- | :--- |
+| **Metric Consistency** | Different teams and agent tools invent conflicting SQL filters and date windows. | Every agent queries the same certified Business Terms and SQL Attributes. |
+| **Time to Stand Up** | Months of manual YAML/LookML modeling before agents become useful. | Automated schema profiling and drafting cut initial authoring overhead dramatically. |
+| **Hallucination Guardrails** | Agents guess columns or fabricate joins when data coverage is missing. | Explicit pre-flight checks (`check_answerable`) refuse cleanly when coverage is absent. |
+| **Prompt &amp; Token Efficiency** | Prompts bloat with 50+ overlapping tool schemas and contradictory rules. | Agents retrieve only the relevant certified terms and join paths via `pgvector` and MCP. |
+| **Vendor Portability** | Business logic trapped inside proprietary agent prompts or single-vendor SaaS. | Open-source Apache 2.0 stack with vendor-neutral Apache Ossie YAML and standard MCP. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;">Area</th>
+<th style="text-align: left;">Without an Ontology</th>
+<th style="text-align: left;">With a Certified Ontology (e.g., Auto Ontology)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Metric Consistency</strong></td>
+<td style="text-align: left;">Different teams and agent tools invent conflicting SQL filters and date windows.</td>
+<td style="text-align: left;">Every agent queries the same certified Business Terms and SQL Attributes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time to Stand Up</strong></td>
+<td style="text-align: left;">Months of manual YAML/LookML modeling before agents become useful.</td>
+<td style="text-align: left;">Automated schema profiling and drafting cut initial authoring overhead dramatically.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hallucination Guardrails</strong></td>
+<td style="text-align: left;">Agents guess columns or fabricate joins when data coverage is missing.</td>
+<td style="text-align: left;">Explicit pre-flight checks (<code translate="no" v-pre>check_answerable</code>) refuse cleanly when coverage is absent.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Prompt &amp; Token Efficiency</strong></td>
+<td style="text-align: left;">Prompts bloat with 50+ overlapping tool schemas and contradictory rules.</td>
+<td style="text-align: left;">Agents retrieve only the relevant certified terms and join paths via <code translate="no" v-pre>pgvector</code> and MCP.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vendor Portability</strong></td>
+<td style="text-align: left;">Business logic trapped inside proprietary agent prompts or single-vendor SaaS.</td>
+<td style="text-align: left;">Open-source Apache 2.0 stack with vendor-neutral Apache Ossie YAML and standard MCP.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<hr>
+<h2 id="where-is-this-heading">Where Is This Heading?</h2>
+<p>Stepping back from any single framework, the direction of enterprise AI architecture over the next couple of years looks pretty clear to me:</p>
+<ol>
+<li><strong>From Prompt Engineering to Context Engineering:</strong> Teams are realizing that stuffing clever instructions into a 4,000-token system prompt does not scale past a dozen tables or fifty tools. The durable investment is a version-controlled, certified semantic layer sitting underneath every model swap.</li>
+<li><strong>Closed-Loop Continuous Learning:</strong> Static semantic layers rot when nobody updates them. Newer workflows treat every analyst correction (&quot;No, exclude internal test accounts from active users&quot;) as structured feedback that refines the ontology for all future sessions.</li>
+<li><strong>Convergence of Structured, Unstructured, and Predictive Context:</strong> That is the broader point behind initiatives like NVIDIA&#x27;s Agent Knowledge Foundation. Tomorrow&#x27;s enterprise agents will not separate &quot;SQL analytics&quot; from &quot;document RAG&quot; and &quot;ML forecasting&quot; into isolated silos. They will navigate one unified semantic map connecting customer contracts in PDFs, revenue tables in Snowflake, and churn risk predictions together.</li>
+</ol>
+<hr>
+<h2 id="honest-trade-offs-when-you-do-not-need-an-ontology-yet">Honest Trade-Offs: When You Do NOT Need an Ontology Yet</h2>
+<p>I always like to end architectural discussions with a reality check, because over-engineering early is just as costly as under-engineering later.</p>
+<figure class="content-center">
+    <img src="../../../images/auto-ontology-part-1/05-ontology-adoption-matrix.png" alt="When Do You Actually Need an Ontology?" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2400" height="1666" />
+    <figcaption class="caption">When Do You Actually Need an Ontology?</figcaption>
+</figure>
+<p>Based on what I have seen building data and agent pipelines, here is when you should pause before adopting a full ontology stack:</p>
+<ul>
+<li><strong>Your data footprint is small and clean:</strong> If your product runs on 5 well-named PostgreSQL tables and a single team owns the definitions, strict Pydantic tool schemas, clear routing rules, and a solid evaluation suite will get you 95% of the way there with a fraction of the infrastructure.</li>
+<li><strong>You only serve static BI dashboards:</strong> If your consumers are reading pre-built Looker, Tableau, or Power BI reports rather than asking open-ended conversational questions via AI agents, a traditional BI semantic layer (like dbt Semantic Layer or LookML) already solves that problem cleanly.</li>
+<li><strong>You plan to skip evaluation:</strong> An ontology fixes semantic drift, not every SQL reasoning bug or edge-case phrasing issue. You still need a golden question-and-SQL test suite running against your real warehouse before opening access to leadership.</li>
+</ul>
+<hr>
+<h2 id="closing-thoughts--next-in-the-series">Closing Thoughts &amp; Next in the Series</h2>
+<p>An enterprise AI agent is only as trustworthy as the definitions it reasons over. For years, ontologies sounded like an academic luxury or a massive consulting project. With automated discovery, human-in-the-loop certification, open interchange formats like Apache Ossie, and standard MCP interfaces, <strong>NVIDIA Auto Ontology</strong> finally makes that semantic contract practical to adopt without locking yourself into a single vendor.</p>
+<p>In <strong>Part 2</strong> of this series (coming next), we will switch hats from executive strategy to systems engineering and open the hood of <code translate="no" v-pre>NVIDIA/auto-ontology</code>: how the Next.js gateway, FastAPI services, <code translate="no" v-pre>pgvector</code> index, 3-pillar graph model, and ReAct query pipeline actually fit together. And in <strong>Part 3</strong>, we will spin up the full stack locally with Docker and <code translate="no" v-pre>uv</code>, certify our own ontology, connect an MCP client, and test it with <code translate="no" v-pre>auto-ontology-eval</code>.</p>
+<p><em>All images, unless otherwise noted, are by the author.</em></p>
+<h2 id="references">References</h2>
+<ol>
+<li><a href="https://github.com/NVIDIA/auto-ontology">NVIDIA/auto-ontology GitHub Repository</a> (Apache 2.0 open-source semantic layer framework)</li>
+<li><a href="https://developer.nvidia.com/topics/ai/agent-knowledge-foundation">NVIDIA Agent Knowledge Foundation Developer Overview</a> (Architecture overview and 90% ontology creation time reduction disclosure)</li>
+<li><a href="https://blogs.nvidia.com/blog/enterprise-platforms-agent-toolkit/">NVIDIA Agent Toolkit &amp; Knowledge Foundation Announcement (NVIDIA Blog)</a> (GTC Berlin ecosystem announcement)</li>
+<li><a href="https://github.com/NVIDIA/auto-ontology-eval">NVIDIA/auto-ontology-eval GitHub Repository</a> (Companion Text-to-SQL benchmark and evaluation harness)</li>
+<li><a href="https://ossie.apache.org/">Apache Ossie (Incubating)</a> &amp; <a href="https://github.com/apache/ossie">apache/ossie on GitHub</a> (Vendor-neutral YAML semantic interchange standard, formerly Open Semantic Interchange / OSI)</li>
+<li><a href="https://beaverbench.github.io/">BEAVER: An Enterprise Benchmark for Text-to-SQL</a> (<a href="https://arxiv.org/abs/2409.02038">arXiv:2409.02038</a>) &amp; <a href="https://bird-interact.github.io/">BIRD-Interact</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Tom_Gruber">Tom Gruber (Wikipedia)</a> &amp; <a href="https://www.w3.org/OWL/">W3C OWL / RDF Standards</a></li>
+</ol>
+<p>Thanks for reading! Have a question or want to share how your team handles semantic layers for AI agents? Reach out via <a href="https://www.linkedin.com/in/ransaka/">LinkedIn</a>.</p>
+
+                <div id="retype-tags" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-6 mb-6 clear-both">
+                    <span>
+                        <a href="../../../tags/">
+                            <svg class="inline-block -mb-px mr-1.5 text-body-link hover:text-body-link-hover" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" overflow="visible" fill="currentColor"><g><path d="M21.3 9.88l-8.59-8.59C12.52 1.11 12.27 1 12 1H2c-.55 0-1 .45-1 1v10c0 .27.11.52.29.71l8.59 8.58c.57.57 1.32.88 2.12.88s1.55-.31 2.12-.88l7.17-7.17a3.009 3.009 0 00.01-4.24zm-1.42 2.82l-7.17 7.17c-.39.39-1.02.39-1.42 0L3 11.59V3h8.59l8.29 8.29c.39.39.39 1.03 0 1.41z" /><path d="M7.01 6C6.45 6 6 6.45 6 7s.45 1 1 1 1-.45 1-1-.44-1-.99-1z" /></g></svg>
+                        </a>
+                        <span class="mr-2"><a href="../../../tags/ai-agents/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>ai-agents</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/ontology/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>ontology</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/semantic-layer/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>semantic-layer</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/text-to-sql/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>text-to-sql</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/nvidia/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>nvidia</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/architecture/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>architecture</span>
+                </a></span>
+                    </span>
+                
+                </div>
+
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../writing/ai-agents-llms/building-ai-agent-with-llama-3/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Using Llama 3 for Building AI Agents</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Why Multi-​Tool AI Agents Become Inconsistent (and How to Evaluate Them)</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026 Ransaka Ravihara. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits)", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/writing/ai-agents-llms/why-enterprise-ai-agents-need-an-ontology.md" }</script>
+</body>
+</html>

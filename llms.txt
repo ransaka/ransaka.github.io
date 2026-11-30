@@ -2,33 +2,34 @@
 
 > Personal site and technical writing of Ransaka Ravihara: multi-tool AI agents, LLM evaluation, NLP, deep learning, and open-source ML projects.
 
-- [Ransaka Ravihara: AI & ML Engineer](https://ransaka.github.io/welcome.md): Ransaka Ravihara: AI & ML Engineer
-- [Writing](https://ransaka.github.io/writing/index.md): Technical articles on multi-tool AI agents, LLM evaluation, deep learning, NLP, and production machine learning by Ransaka Ravihara.
-- [Projects](https://ransaka.github.io/projects.md): Open-source AI agents, Sinhala NLP models, and applied ML projects by Ransaka Ravihara.
-- [Contact](https://ransaka.github.io/contact.md): Get in touch with Ransaka Ravihara via email, LinkedIn, GitHub, Medium, or Hugging Face.
+- [Ransaka Ravihara: AI & ML Engineer](https://ransaka.dev/welcome.md): Ransaka Ravihara: AI & ML Engineer
+- [Writing](https://ransaka.dev/writing/index.md): Technical articles on multi-tool AI agents, LLM evaluation, deep learning, NLP, and production machine learning by Ransaka Ravihara.
+- [Projects](https://ransaka.dev/projects.md): Open-source AI agents, Sinhala NLP models, and applied ML projects by Ransaka Ravihara.
+- [Contact](https://ransaka.dev/contact.md): Get in touch with Ransaka Ravihara via email, LinkedIn, GitHub, Medium, or Hugging Face.
 
 ## Writing
 
 ### AI Agents & LLMs
 
-- [Ask Questions from the Database and Save Results as Files using OpenAI API and LangChain](https://ransaka.github.io/writing/ai-agents-llms/ask-questions-from-a-database-with-openai-and-langchain.md): Comprehensive guide to building an end-to-end natural language to SQL pipeline using the LangChain framework, MySQL, and Flask.
-- [Building a Multi-Agent Application to Interact with Google Products](https://ransaka.github.io/writing/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products.md): A step-by-step introduction to Google's Agent Development Kit (ADK) and how to build multi-agent systems with OAuth2 and OpenAPI tools.
-- [Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis](https://ransaka.github.io/writing/ai-agents-llms/building-llm-powered-coding-assistant-for-github.md): How I built a GitHub repository assistant capable of answering user issues using AST dependency graphs, Gemini, Redis Vector Search, and Haystack.
-- [Using Llama 3 for Building AI Agents](https://ransaka.github.io/writing/ai-agents-llms/building-ai-agent-with-llama-3.md): How to use llama 3 for building AI Agents
-- [Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them)](https://ransaka.github.io/writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent.md): Lessons from scaling an enterprise AI chat system past 50 tools: why routing drifts, how cross-tool logic mismatches masquerade as hallucinations, and how to build a reliable evaluation setup.
+- [Ask Questions from the Database and Save Results as Files using OpenAI API and LangChain](https://ransaka.dev/writing/ai-agents-llms/ask-questions-from-a-database-with-openai-and-langchain.md): Comprehensive guide to building an end-to-end natural language to SQL pipeline using the LangChain framework, MySQL, and Flask.
+- [Building a Multi-Agent Application to Interact with Google Products](https://ransaka.dev/writing/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products.md): A step-by-step introduction to Google's Agent Development Kit (ADK) and how to build multi-agent systems with OAuth2 and OpenAPI tools.
+- [Building LLM-Powered Coding Assistant for GitHub: RAG with Gemini and Redis](https://ransaka.dev/writing/ai-agents-llms/building-llm-powered-coding-assistant-for-github.md): How I built a GitHub repository assistant capable of answering user issues using AST dependency graphs, Gemini, Redis Vector Search, and Haystack.
+- [Using Llama 3 for Building AI Agents](https://ransaka.dev/writing/ai-agents-llms/building-ai-agent-with-llama-3.md): How to use llama 3 for building AI Agents
+- [Why Enterprise AI Agents Need an Ontology (and Where NVIDIA Auto Ontology Fits)](https://ransaka.dev/writing/ai-agents-llms/why-enterprise-ai-agents-need-an-ontology.md): A stakeholder guide to enterprise ontologies for AI agents: what an ontology is, how we got here from the 1990s Semantic Web, why NVIDIA Auto Ontology and Apache Ossie matter, and when you actually need one.
+- [Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them)](https://ransaka.dev/writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent.md): Lessons from scaling an enterprise AI chat system past 50 tools: why routing drifts, how cross-tool logic mismatches masquerade as hallucinations, and how to build a reliable evaluation setup.
 
 ### Deep Learning & NLP
 
-- [Building CRNN model for Sinhala OCR Tasks](https://ransaka.github.io/writing/deep-learning-nlp/building-crnn-model-for-sinhala-ocr.md): Step-by-step guide to training an end-to-end Convolutional Recurrent Neural Network (CRNN) with CTC loss for Sinhala OCR in PyTorch.
-- [Building YouTube Recommender System with Video Thumbnails and Titles](https://ransaka.github.io/writing/deep-learning-nlp/building-youtube-recommender-system.md): Building a deep learning-based multimodal recommender system for YouTube thumbnails and titles using PyTorch denoising autoencoders, sentence embeddings, FAISS, and Streamlit.
-- [Demystifying LoRA Fine Tuning](https://ransaka.github.io/writing/deep-learning-nlp/demystifying-lora-fine-tuning.md): Everything you need to learn about LoRA fine-tuning, from theory and inner workings to implementation with Hugging Face PEFT.
-- [How to Train BERT for Masked Language Modeling Tasks](https://ransaka.github.io/writing/deep-learning-nlp/how-to-train-bert-for-masked-language-modeling-tasks.md): Hands-on guide to building a BERT language model for Masked Language Modeling (MLM) tasks from scratch using Python and Hugging Face Transformers.
-- [Tokenization 101](https://ransaka.github.io/writing/deep-learning-nlp/introduction_to_nlp_tokenizers.md): Comparing word, character, and subword WordPiece tokenizers in Hugging Face across English and Sinhala text corpora.
-- [Visualizing CNN Features with Activation Maximization](https://ransaka.github.io/writing/deep-learning-nlp/visualizing-cnn-features-with-activation-maximization.md): Understanding what individual convolutional filters learn in VGG16 using gradient ascent activation maximization, L2 decay, and PyTorch hooks.
-- [What is Quantization in Deep Learning: Recipe to Making Deep Learning Models Faster in Production](https://ransaka.github.io/writing/deep-learning-nlp/what-is-quantization-in-deep-learning.md): Comprehensive guide to fixed-point vs floating-point representations, asymmetric quantization, dynamic/static quantization, QAT, and PyTorch dynamic quantization.
+- [Building CRNN model for Sinhala OCR Tasks](https://ransaka.dev/writing/deep-learning-nlp/building-crnn-model-for-sinhala-ocr.md): Step-by-step guide to training an end-to-end Convolutional Recurrent Neural Network (CRNN) with CTC loss for Sinhala OCR in PyTorch.
+- [Building YouTube Recommender System with Video Thumbnails and Titles](https://ransaka.dev/writing/deep-learning-nlp/building-youtube-recommender-system.md): Building a deep learning-based multimodal recommender system for YouTube thumbnails and titles using PyTorch denoising autoencoders, sentence embeddings, FAISS, and Streamlit.
+- [Demystifying LoRA Fine Tuning](https://ransaka.dev/writing/deep-learning-nlp/demystifying-lora-fine-tuning.md): Everything you need to learn about LoRA fine-tuning, from theory and inner workings to implementation with Hugging Face PEFT.
+- [How to Train BERT for Masked Language Modeling Tasks](https://ransaka.dev/writing/deep-learning-nlp/how-to-train-bert-for-masked-language-modeling-tasks.md): Hands-on guide to building a BERT language model for Masked Language Modeling (MLM) tasks from scratch using Python and Hugging Face Transformers.
+- [Tokenization 101](https://ransaka.dev/writing/deep-learning-nlp/introduction_to_nlp_tokenizers.md): Comparing word, character, and subword WordPiece tokenizers in Hugging Face across English and Sinhala text corpora.
+- [Visualizing CNN Features with Activation Maximization](https://ransaka.dev/writing/deep-learning-nlp/visualizing-cnn-features-with-activation-maximization.md): Understanding what individual convolutional filters learn in VGG16 using gradient ascent activation maximization, L2 decay, and PyTorch hooks.
+- [What is Quantization in Deep Learning: Recipe to Making Deep Learning Models Faster in Production](https://ransaka.dev/writing/deep-learning-nlp/what-is-quantization-in-deep-learning.md): Comprehensive guide to fixed-point vs floating-point representations, asymmetric quantization, dynamic/static quantization, QAT, and PyTorch dynamic quantization.
 
 ### Data Science & ML
 
-- [Gaussian Mixture Model Clearly Explained](https://ransaka.github.io/writing/data-science-ml/gmm-from-scratch.md): The only guide you need to learn everything about GMM: intuition, EM algorithm math, and Python implementation from scratch.
-- [Machine Learning on Snowflake](https://ransaka.github.io/writing/data-science-ml/machine-learning-on-snowflake.md): Hands-on guide to building preprocessing pipelines, Python UDFs, and stored-procedure ML training workflows using Snowpark Python.
-- [Use SMOTE with Caution](https://ransaka.github.io/writing/data-science-ml/smote-with-caution.md): Why synthetic minority oversampling can amplify noise on imbalanced datasets, and practical alternatives like class weights and error analysis.
+- [Gaussian Mixture Model Clearly Explained](https://ransaka.dev/writing/data-science-ml/gmm-from-scratch.md): The only guide you need to learn everything about GMM: intuition, EM algorithm math, and Python implementation from scratch.
+- [Machine Learning on Snowflake](https://ransaka.dev/writing/data-science-ml/machine-learning-on-snowflake.md): Hands-on guide to building preprocessing pipelines, Python UDFs, and stored-procedure ML training workflows using Snowpark Python.
+- [Use SMOTE with Caution](https://ransaka.dev/writing/data-science-ml/smote-with-caution.md): Why synthetic minority oversampling can amplify noise on imbalanced datasets, and practical alternatives like class weights and error analysis.
