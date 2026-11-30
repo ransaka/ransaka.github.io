@@ -2,81 +2,91 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ransaka.github.io/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/writing/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
     <loc>https://ransaka.github.io/projects/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/writing/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/contact/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
     <loc>https://ransaka.github.io/tags/</loc>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/ai-agents-llms/ask-questions-from-a-database-with-openai-and-langchain/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/ai-agents-llms/ask-questions-from-a-database-with-openai-and-langchain/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-a-multi-agent-application-to-interact-with-google-products/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/ai-agents-llms/building-llm-powered-coding-assistant-for-github/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/contact/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-llm-powered-coding-assistant-for-github/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/deep-learning-nlp/building-crnn-model-for-sinhala-ocr/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/ai-agents-llms/building-ai-agent-with-llama-3/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/deep-learning-nlp/building-youtube-recommender-system/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/deep-learning-nlp/building-youtube-recommender-system/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/ai-agents-llms/building-ai-agent-with-llama-3/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/deep-learning-nlp/demystifying-lora-fine-tuning/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/deep-learning-nlp/demystifying-lora-fine-tuning/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/deep-learning-nlp/how-to-train-bert-for-masked-language-modeling-tasks/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/deep-learning-nlp/building-crnn-model-for-sinhala-ocr/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/deep-learning-nlp/introduction_to_nlp_tokenizers/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/deep-learning-nlp/how-to-train-bert-for-masked-language-modeling-tasks/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/deep-learning-nlp/visualizing-cnn-features-with-activation-maximization/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/deep-learning-nlp/what-is-quantization-in-deep-learning/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/deep-learning-nlp/what-is-quantization-in-deep-learning/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/deep-learning-nlp/introduction_to_nlp_tokenizers/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/data-science-ml/gmm-from-scratch/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/data-science-ml/gmm-from-scratch/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/data-science-ml/machine-learning-on-snowflake/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
-    <loc>https://ransaka.github.io/ransakas-blog/deep-learning-nlp/visualizing-cnn-features-with-activation-maximization/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ransaka.github.io/ransakas-blog/data-science-ml/machine-learning-on-snowflake/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ransaka.github.io/ransakas-blog/data-science-ml/smote-with-caution/</loc>
-    <lastmod>2026-11-29T22:54:34Z</lastmod>
+    <loc>https://ransaka.github.io/writing/data-science-ml/smote-with-caution/</loc>
+    <lastmod>2026-11-30T08:29:36Z</lastmod>
   </url>
   <url>
     <loc>https://ransaka.github.io/tags/machine-learning/</loc>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/tags/pytorch/</loc>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/tags/deep-learning/</loc>
   </url>
   <url>
     <loc>https://ransaka.github.io/tags/llm/</loc>
@@ -115,13 +125,19 @@
     <loc>https://ransaka.github.io/tags/class-imbalance/</loc>
   </url>
   <url>
+    <loc>https://ransaka.github.io/tags/ocr/</loc>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/tags/crnn/</loc>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/tags/sinhala-nlp/</loc>
+  </url>
+  <url>
     <loc>https://ransaka.github.io/tags/recommender-system/</loc>
   </url>
   <url>
     <loc>https://ransaka.github.io/tags/autoencoder/</loc>
-  </url>
-  <url>
-    <loc>https://ransaka.github.io/tags/pytorch/</loc>
   </url>
   <url>
     <loc>https://ransaka.github.io/tags/faiss/</loc>
@@ -142,9 +158,6 @@
     <loc>https://ransaka.github.io/tags/peft/</loc>
   </url>
   <url>
-    <loc>https://ransaka.github.io/tags/deep-learning/</loc>
-  </url>
-  <url>
     <loc>https://ransaka.github.io/tags/bert/</loc>
   </url>
   <url>
@@ -158,6 +171,18 @@
   </url>
   <url>
     <loc>https://ransaka.github.io/tags/huggingface/</loc>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/tags/tokenization/</loc>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/tags/cnn/</loc>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/tags/interpretability/</loc>
+  </url>
+  <url>
+    <loc>https://ransaka.github.io/tags/computer-vision/</loc>
   </url>
   <url>
     <loc>https://ransaka.github.io/tags/quantization/</loc>

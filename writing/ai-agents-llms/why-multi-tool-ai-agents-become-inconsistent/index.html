@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RVTWV1VZXC"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RVTWV1VZXC');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849322803264">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them) | Ransaka Ravihara</title>
+    <meta name="title" content="Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them) | Ransaka Ravihara">
+    <meta name="description" content="Lessons from scaling an enterprise AI chat system past 50 tools: why routing drifts, how cross-tool logic mismatches masquerade as hallucinations, and how to build a reliable evaluation setup.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://ransaka.github.io/writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ransaka.github.io/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ransaka.github.io/writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent/">
+    <meta property="og:title" content="Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them) | Ransaka Ravihara">
+    <meta property="og:description" content="Lessons from scaling an enterprise AI chat system past 50 tools: why routing drifts, how cross-tool logic mismatches masquerade as hallucinations, and how to build a reliable evaluation setup.">
+    <meta property="og:image" content="https://ransaka.github.io/images/evaluating-multi-tool-agents/cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them) | Ransaka Ravihara">
+    <meta property="og:site_name" content="Ransaka Ravihara">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://ransaka.github.io/writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent/">
+    <meta name="twitter:title" content="Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them) | Ransaka Ravihara">
+    <meta name="twitter:description" content="Lessons from scaling an enterprise AI chat system past 50 tools: why routing drifts, how cross-tool logic mismatches masquerade as hallucinations, and how to build a reliable evaluation setup.">
+    <meta name="twitter:image" content="https://ransaka.github.io/images/evaluating-multi-tool-agents/cover.png">
+    <meta name="twitter:image:alt" content="Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them) | Ransaka Ravihara">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://ransaka.github.io/writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../favicon.ico" />
+    <link href="../../../resources/css/retype.css?v=4.6.0.849322803264" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849322803264" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849322803264" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849322803264" defer></script>
+    <link href="../../../resources/css/katex.css?v=4.6.0" rel="stylesheet">
+    <script id="katex-js" data-cfasync="false" src="../../../resources/js/katex.js?v=4.6.0" defer></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://ransaka.github.io/#person",
+          "name": "Ransaka Ravihara",
+          "alternateName": ["Ransaka"],
+          "url": "https://ransaka.github.io/",
+          "jobTitle": "AI & Machine Learning Engineer",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Colombo School of Computing",
+            "url": "https://ucsc.cmb.ac.lk/"
+          },
+          "sameAs": [
+            "https://github.com/ransaka",
+            "https://www.linkedin.com/in/ransaka/",
+            "https://medium.com/@ransakaravihara",
+            "https://huggingface.co/Ransaka"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://ransaka.github.io/#website",
+          "url": "https://ransaka.github.io/",
+          "name": "Ransaka Ravihara",
+          "description": "Technical writing, open-source projects, and ML/AI engineering notes by Ransaka Ravihara.",
+          "author": {
+            "@id": "https://ransaka.github.io/#person"
+          }
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://ransaka.github.io/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../images/blog/age_dist.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">Ransaka Ravihara</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../writing/">Writing</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../projects/">Projects</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/ransaka" target="_blank">GitHub</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.linkedin.com/in/ransaka/" target="_blank">LinkedIn</a>
+                        </li>
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../contact/">Contact</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../writing/">Writing</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../projects/">Projects</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/ransaka" target="_blank">GitHub</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://www.linkedin.com/in/ransaka/" target="_blank">LinkedIn</a>
+                                </li>
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../../contact/">Contact</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="why-multi-tool-ai-agents-become-inconsistent-and-how-to-evaluate-them">Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them)</h1>
+<div class="-mt-3 mb-12 flex flex-wrap text-sm text-gray-400 dark:text-dark-350 items-center">
+    <div class="flex items-center shrink-0">Published&nbsp;<span>2026-11-29</span></div>
+</div>
+
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">Lessons from scaling an enterprise AI chat system past 50 tools: why routing drifts, how cross-tool logic mismatches masquerade as hallucinations, and how to build a reliable evaluation setup.</div>
+<blockquote>
+<p>What actually breaks when a conversational AI assistant grows from 5 tools to 50+, why cross-tool logic drift looks like LLM hallucination, and how to build an evaluation harness that catches inconsistencies before users do.</p>
+</blockquote>
+<figure class="content-center">
+    <img src="../../../images/evaluating-multi-tool-agents/cover.png" alt="Modular multi-agent tool routing and verification overview" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2752" height="1536" />
+    <figcaption class="caption">Modular multi-agent tool routing and verification overview</figcaption>
+</figure>
+<h2 id="introduction-the-5-tool-illusion-vs-50-tool-reality">Introduction: The 5-Tool Illusion vs. 50-Tool Reality</h2>
+<p>In my previous articles on <a href="../building-ai-agent-with-llama-3/">building AI agents with Llama 3</a> and <a href="../building-a-multi-agent-application-to-interact-with-google-products/">multi-agent orchestration with Google ADK</a>, our agents worked with two to four tools. At that scale, everything feels clean and predictable. You write a short tool docstring, pass the schemas to the model, test five or six prompts, and ship it.</p>
+<p>Now imagine scaling that exact same pattern to a real enterprise chat system with <strong>51 tools</strong>.</p>
+<p>Consider a SaaS Customer Success and Revenue Operations (RevOps) intelligence assistant. Account managers and regional leads open the chat interface and ask natural, open-ended questions like:</p>
+<ul>
+<li><em>&quot;How are my enterprise accounts doing this quarter?&quot;</em></li>
+<li><em>&quot;Which renewals in my territory are at risk right now?&quot;</em></li>
+<li><em>&quot;Compare active usage against billed ARR for my top ten accounts.&quot;</em></li>
+</ul>
+<p>Behind that single chat box sits a large tool ecosystem: CRM account lookups, usage telemetry queries, billing ledger totals, support escalation logs, renewal pipelines, and NPS summaries.</p>
+<p>And that is where things started getting weird. Users noticed that asking the same question with slightly different wording, or even running the same prompt twice, could produce different tool calls, slightly different numbers, or conflicting explanations. On the surface, everyone blames the LLM (&quot;the AI is hallucinating again&quot;).</p>
+<p>In reality, after digging into traces and running systematic experiments on a production-scale multi-tool chat system, I learned that <strong>inconsistency rarely comes from a single bug</strong>. It comes from a combination of large tool-count routing drift, hidden discrepancies between tools, and the absence of a proper evaluation harness.</p>
+<p>In this article, I will share what I observed, the fixes that actually moved the needle, how to structure an evaluation setup for multi-tool agents, and what we are looking at next to scale past static prompts.</p>
+<hr>
+<h2 id="finding-1-why-llms-struggle-with-large-tool-counts">Finding 1: Why LLMs Struggle with Large Tool Counts</h2>
+<p>When you hand an LLM 50+ tool schemas in every single turn, you are asking it to perform fine-grained semantic routing across a crowded namespace before it even starts reasoning about the answer.</p>
+<p>At 5 tools, descriptions are distinct. At 51 tools, overlaps are inevitable. For example, in a RevOps assistant you almost certainly end up with tools like:</p>
+<ul>
+<li><code translate="no" v-pre>get_account_health(account_id, window)</code></li>
+<li><code translate="no" v-pre>get_portfolio_summary(owner_id, quarter)</code></li>
+<li><code translate="no" v-pre>get_renewal_risk(territory_id, horizon_days)</code></li>
+<li><code translate="no" v-pre>get_usage_trends(account_id, metric)</code></li>
+</ul>
+<blockquote>
+<p>Ask the model: <em>&quot;How are my enterprise accounts doing?&quot;</em> Should it call <code translate="no" v-pre>get_portfolio_summary</code>, loop over <code translate="no" v-pre>get_account_health</code>, or check <code translate="no" v-pre>get_renewal_risk</code>?</p>
+</blockquote>
+<p>Without explicit boundaries, all three look plausible. On Monday the model picks <code translate="no" v-pre>get_portfolio_summary</code>. On Tuesday, with a slight rephrase (<em>&quot;Give me a status check on my enterprise accounts&quot;</em>), it picks <code translate="no" v-pre>get_renewal_risk</code>. Even worse, loading 50+ JSON schemas burns thousands of input tokens on every turn, diluting attention across the rest of the system prompt.</p>
+<h3 id="what-worked-explicit-tool-boundaries-and-routing-rules">What Worked: Explicit Tool Boundaries and Routing Rules</h3>
+<p>Our first major finding was straightforward: <strong>LLMs do not perform reliably with large tool counts if you rely on generic tool docstrings alone.</strong> You have to remove ambiguity at both the schema level and the system-prompt level.</p>
+<p>Instead of vague one-line descriptions, each overlapping tool needs explicit <strong>&quot;Use when&quot;</strong> and <strong>&quot;Do NOT use when&quot;</strong> clauses, paired with deterministic routing rules in the system prompt:</p>
+<div id="what-worked-explicit-tool-boundaries-and-routing-rules-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">TOOL_ROUTING_INSTRUCTIONS = &quot;&quot;&quot;
+Tool Selection Rules:
+1. Portfolio Overview vs. Single Account:
+   - Use `get_portfolio_summary` when the user asks about multiple accounts,
+     &quot;my accounts&quot;, or territory-wide health without naming a specific account.
+   - Use `get_account_health` ONLY when a single account name or ID is specified.
+   - Do NOT call `get_renewal_risk` for general health checks unless the user
+     explicitly asks about churn, risk, or upcoming renewals.
+
+2. Ambiguous Scopes:
+   - If a metric name maps to both live product telemetry and financial billing,
+     prefer `get_account_arr_summary` for revenue questions and `get_usage_trends`
+     for adoption questions.
+   - If the request is still ambiguous across two tools, ask one brief
+     clarifying question instead of guessing.
+&quot;&quot;&quot;</code></pre>
+</doc-codeblock></div>
+<p>Tightening tool descriptions and encoding explicit priority rules immediately cut down erratic tool hops. However, while inspecting failed traces, we uncovered a second, much subtler source of inconsistency.</p>
+<hr>
+<h2 id="finding-2-cross-tool-logic-drift-when-the-llm-is-not-the-bug">Finding 2: Cross-Tool Logic Drift (When the LLM Is Not the Bug)</h2>
+<blockquote>
+<p>What if the model picked the right tools, passed the right arguments, and read the tool outputs accurately, yet the final answer is still inconsistent?</p>
+</blockquote>
+<p>This was the biggest eye-opener during our experiments. Suppose an account lead asks two questions in the same session:</p>
+<ol>
+<li><em>&quot;What is the total ARR for my enterprise accounts?&quot;</em> -&gt; Calls <code translate="no" v-pre>get_account_arr_summary</code> -&gt; Returns <strong>$420,000</strong>.</li>
+<li><em>&quot;Break down my renewal pipeline by account for this quarter.&quot;</em> -&gt; Calls <code translate="no" v-pre>get_territory_renewal_pipeline</code> -&gt; Sums to <strong>$485,000</strong>.</li>
+</ol>
+<p>Wait a minute. Why did those two numbers disagree by $65,000?</p>
+<figure class="content-center">
+    <img src="../../../images/evaluating-multi-tool-agents/01-inconsistency-root-causes.png" alt="Why 50+ Tool Agents Produce Inconsistent Answers" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2400" height="1278" />
+    <figcaption class="caption">Why 50+ Tool Agents Produce Inconsistent Answers</figcaption>
+</figure>
+<p>When we inspected the underlying implementations of those two tools, the LLM had done nothing wrong:</p>
+<ul>
+<li><code translate="no" v-pre>get_account_arr_summary</code> queried the billing ledger over a <strong>rolling 90-day window</strong> and <strong>excluded</strong> pending upsell quotes (<code translate="no" v-pre>include_pending=False</code>).</li>
+<li><code translate="no" v-pre>get_territory_renewal_pipeline</code> queried the CRM forecast over the <strong>calendar quarter</strong> and <strong>included</strong> pending expansion quotes (<code translate="no" v-pre>include_pending=True</code>).</li>
+</ul>
+<p>Because both tools lived behind clean conversational abstractions, the user saw one chat assistant giving two conflicting answers.</p>
+<h3 id="fixing-logic-drift-and-handling-unavoidable-discrepancies">Fixing Logic Drift and Handling Unavoidable Discrepancies</h3>
+<p>Once we spotted this pattern, we split our remediation into two clear rules:</p>
+<ol>
+<li><strong>Align shared business logic first.</strong> Whenever two tools represent the same domain concept (e.g., active accounts, quarter boundaries, ARR definition, timezone defaults, or excluded test accounts), their filters, date windows, and null-handling rules <strong>must</strong> be unified at the tool/backend layer. There should never be silent drift between tools.</li>
+<li><strong>Encode unavoidable discrepancies explicitly in the system prompt.</strong> In real enterprise systems, some differences cannot simply be erased. For example, the finance billing ledger and the CRM sales forecast legitimately differ due to recognition timing or pending approvals. In those cases, if the AI does not know <em>why</em> they differ, it will either silently pick one or try to rationalize the gap. Instead, we document those exact exceptions in the system prompt (and tool return metadata) so the assistant proactively tells the user <em>why</em> the figures differ whenever both sources appear.</li>
+</ol>
+<p>Here is what an explicit exception rule looks like in practice:</p>
+<div id="fixing-logic-drift-and-handling-unavoidable-discrepancies-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Known Metric Discrepancy Disclosure Rule:
+- `get_account_arr_summary` reflects recognized billing ARR (excludes pending
+  quotes and mid-cycle expansion drafts).
+- `get_territory_renewal_pipeline` reflects CRM forecast ARR (includes open
+  upsell opportunities in the current calendar quarter).
+- Whenever a user compares ARR against renewal pipeline, or whenever both tools
+  are invoked in the same conversation, you MUST explicitly state the scope
+  difference (recognized billing vs. forecast including pending upsells) so the
+  numbers are never presented as contradictory.</code></pre>
+</doc-codeblock></div>
+<p>That single change turned confusing &quot;wrong numbers&quot; into transparent, trustworthy answers.</p>
+<hr>
+<h2 id="building-an-evaluation-setup-for-multi-tool-agents">Building an Evaluation Setup for Multi-Tool Agents</h2>
+<p>Once a chat system has 50+ tools and cross-tool edge cases, manual testing (&quot;trying five prompts in the UI after a deploy&quot;) breaks down completely. Fixing one tool description can silently break routing on ten unrelated queries.</p>
+<p>To catch regressions systematically, you need an evaluation setup built specifically for <strong>multi-tool trajectories</strong>, <strong>metric parity</strong>, and <strong>run-to-run consistency</strong>.</p>
+<figure class="content-center">
+    <img src="../../../images/evaluating-multi-tool-agents/02-eval-harness-pipeline.png" alt="Multi-Tool Agent Evaluation Pipeline" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2320" height="1200" />
+    <figcaption class="caption">Multi-Tool Agent Evaluation Pipeline</figcaption>
+</figure>
+<h3 id="1-designing-a-representative-golden-dataset">1. Designing a Representative Golden Dataset</h3>
+<p>A useful eval suite for a multi-tool assistant cannot just be 20 happy-path prompts. It needs five distinct test categories:</p>
+<ul>
+<li><strong>Single-Tool Lookups</strong>: Clear queries that must hit one exact canonical tool with valid arguments.</li>
+<li><strong>Multi-Tool Chains</strong>: Complex questions requiring sequential or parallel tool calls (e.g., resolve territory ID -&gt; fetch accounts -&gt; fetch escalations).</li>
+<li><strong>Paraphrase Consistency Pairs</strong>: Two or three different natural phrasings of the <em>same</em> underlying question that must converge on the same tool trajectory and equivalent numeric conclusions.</li>
+<li><strong>Discrepancy &amp; Exception Traps</strong>: Prompts that intentionally trigger tools with known scope differences (billing vs. CRM forecast) to verify the agent discloses the caveat accurately.</li>
+<li><strong>Out-of-Scope / Ambiguous Queries</strong>: Prompts where the right behavior is asking a clarifying question or declining rather than forcing a bad tool call.</li>
+</ul>
+<h3 id="2-two-layer-grading-deterministic-checks--llm-judges">2. Two-Layer Grading: Deterministic Checks + LLM Judges</h3>
+<p>Relying purely on an LLM judge is slow and noisy; relying purely on exact string matching is too brittle for natural language. Splitting grading into two layers solves both:</p>
+<ul>
+<li><strong>Layer 1: Deterministic Assertions (Fast, Zero Ambiguity)</strong>:
+<ul>
+<li><em>Tool Recall &amp; Precision</em>: Did the agent call the required tools without wandering into irrelevant ones?</li>
+<li><em>Argument Validity</em>: Did dates, IDs, and enum filters match expected schemas?</li>
+<li><em>Cross-Tool Parity Checks</em>: Do numbers reported in the final response actually match numbers returned in the raw tool JSON payloads?</li>
+<li><em>Cost &amp; Latency Budgets</em>: Token count and total wall-clock latency stay within acceptable bounds.</li>
+</ul>
+</li>
+<li><strong>Layer 2: LLM-as-a-Judge Rubrics (Semantic Quality)</strong>:
+<ul>
+<li><em>Groundedness</em>: Every claim and metric in the final answer is supported by tool outputs (zero fabricated numbers).</li>
+<li><em>Exception Disclosure Compliance</em>: When a known discrepancy case runs, did the assistant clearly explain the scope difference to the user?</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-measuring-real-consistency-passk-vs-passk">3. Measuring Real Consistency: <code translate="no" v-pre>pass@k</code> vs. <code translate="no" v-pre>pass^k</code></h3>
+<p>One trap I see often in agent evaluation is running each test case once (<code translate="no" v-pre>k=1</code>) and celebrating a 90% pass rate. In a 50-tool chat system, a flaky routing decision might pass 3 out of 5 times and fail 2 out of 5 times. To a user, that feels broken.</p>
+<p>When evaluating reliability across <span class="math">k</span> independent trials per test case, two metrics tell very different stories:</p>
+<div class="math"><pre translate="no">\text{pass@}k = 1 - (1 - p)^{k}</pre></div>
+<div class="math"><pre translate="no">\text{pass}^{k} = p^{k}</pre></div>
+<p>Here, <span class="math">p</span> is the single-trial success probability of a task:</p>
+<ul>
+<li><strong><code translate="no" v-pre>pass@k</code></strong> measures capability: <em>&quot;Did the agent get it right at least once in <span class="math">k</span> attempts?&quot;</em> Great for coding benchmarks, misleading for production chat.</li>
+<li><strong><code translate="no" v-pre>pass^k</code></strong> measures <strong>consistency</strong>: <em>&quot;Did the agent succeed on ALL <span class="math">k</span> attempts?&quot;</em> If a query has <span class="math">p = 0.85</span> per run, <code translate="no" v-pre>pass@5</code> looks like <strong>99.99%</strong>, whereas <code translate="no" v-pre>pass^5</code> drops to <strong><span class="math">0.85^5 \approx 44.4\%</span></strong>.</li>
+</ul>
+<p>Tracking <code translate="no" v-pre>pass^k</code> (for <span class="math">k=3</span> or <span class="math">k=5</span>) immediately exposes prompt fragility and overlapping tool ambiguity.</p>
+<h3 id="4-putting-it-together-in-python">4. Putting It Together in Python</h3>
+<p>Below is a lightweight, self-contained evaluation harness structure illustrating how to combine trajectory scoring, cross-tool parity checks, and <code translate="no" v-pre>pass^k</code> consistency tracking:</p>
+<div id="4-putting-it-together-in-python-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-python"><code v-pre class="language-python">from dataclasses import dataclass, field
+from typing import Any, Callable
+
+
+@dataclass
+class EvalCase:
+    case_id: str
+    query: str
+    expected_tools: set[str]
+    forbidden_tools: set[str] = field(default_factory=set)
+    must_disclose_terms: list[str] = field(default_factory=list)
+    paraphrase_group: str | None = None
+
+
+@dataclass
+class TrialResult:
+    called_tools: list[str]
+    tool_outputs: dict[str, Any]
+    final_response: str
+    judge_grounded: bool
+    judge_disclosed_exception: bool
+
+
+def score_trial(case: EvalCase, trial: TrialResult) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;Score a single agent trial with deterministic + judge checks.&quot;&quot;&quot;
+    called_set = set(trial.called_tools)
+
+    # 1. Deterministic tool trajectory checks
+    missing_tools = case.expected_tools - called_set
+    hit_forbidden = case.forbidden_tools &amp; called_set
+    trajectory_ok = not missing_tools and not hit_forbidden
+
+    # 2. Deterministic exception-term check (lightweight pre-filter before LLM judge)
+    response_lower = trial.final_response.lower()
+    terms_ok = all(term.lower() in response_lower for term in case.must_disclose_terms)
+
+    # 3. Combined pass decision
+    passed = (
+        trajectory_ok
+        and terms_ok
+        and trial.judge_grounded
+        and (not case.must_disclose_terms or trial.judge_disclosed_exception)
+    )
+    return {
+        &quot;passed&quot;: passed,
+        &quot;trajectory_ok&quot;: trajectory_ok,
+        &quot;missing_tools&quot;: sorted(missing_tools),
+        &quot;hit_forbidden&quot;: sorted(hit_forbidden),
+        &quot;terms_ok&quot;: terms_ok,
+    }
+
+
+def evaluate_consistency(
+    cases: list[EvalCase],
+    run_agent: Callable[[str], TrialResult],
+    k: int = 5,
+) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;Run each eval case k times and compute pass@k vs. pass^k.&quot;&quot;&quot;
+    results = []
+    for case in cases:
+        trials = [score_trial(case, run_agent(case.query)) for _ in range(k)]
+        pass_flags = [t[&quot;passed&quot;] for t in trials]
+
+        results.append({
+            &quot;case_id&quot;: case.case_id,
+            &quot;paraphrase_group&quot;: case.paraphrase_group,
+            &quot;pass_rate&quot;: sum(pass_flags) / k,
+            &quot;pass_at_k&quot;: any(pass_flags),
+            &quot;pass_hat_k&quot;: all(pass_flags),  # pass^k: must pass every trial
+            &quot;failures&quot;: [t for t in trials if not t[&quot;passed&quot;]],
+        })
+
+    total = len(results)
+    return {
+        &quot;k&quot;: k,
+        &quot;mean_pass_at_k&quot;: sum(r[&quot;pass_at_k&quot;] for r in results) / total,
+        &quot;mean_pass_hat_k&quot;: sum(r[&quot;pass_hat_k&quot;] for r in results) / total,
+        &quot;cases&quot;: results,
+    }</code></pre>
+</doc-codeblock></div>
+<p>In practice, you also add a cross-case check grouped by <code translate="no" v-pre>paraphrase_group</code>: if two paraphrases of the same intent select different tools or diverge numerically beyond a tolerance threshold, the CI gate flags it immediately.</p>
+<hr>
+<h2 id="what-comes-next-scaling-past-static-prompts">What Comes Next: Scaling Past Static Prompts</h2>
+<p>Prompt engineering, stricter tool descriptions, and explicit exception disclosures got us far, and our evaluation setup now catches regressions early. Still, stuffing 50+ schemas into a static system prompt has a ceiling. As more teams add new tools, prompt size grows, latency climbs, and routing instructions become harder to maintain by hand.</p>
+<p>Based on what we learned, here are the architectural steps we are prioritizing next:</p>
+<figure class="content-center">
+    <img src="../../../images/evaluating-multi-tool-agents/03-tool-discovery-engine.png" alt="Scaling Past Static Prompts with a Tool Discovery Engine" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2360" height="1490" />
+    <figcaption class="caption">Scaling Past Static Prompts with a Tool Discovery Engine</figcaption>
+</figure>
+<h3 id="1-dedicated-tool-discovery-engine">1. Dedicated Tool Discovery Engine</h3>
+<p>Instead of injecting all 51 tool definitions into every turn, the next step is introducing a dedicated <strong>Tool Discovery Engine</strong>. When a user submits a query, a lightweight retrieval layer searches an indexed tool registry (matching tool descriptions, parameter schemas, and curated example queries using hybrid semantic + keyword search) and injects only the <strong>top-k candidate tools</strong> (say, 5 to 8 schemas) into the agent&#x27;s context window. Fewer tools per turn means lower token cost, faster inference, and dramatically less routing confusion.</p>
+<h3 id="2-automated-tool-contract--metric-parity-tests-in-ci">2. Automated Tool Contract &amp; Metric-Parity Tests in CI</h3>
+<p>Do not wait for chat users to discover that one team changed a date window or filter flag on an endpoint. Any shared business entity (ARR, active accounts, quarter boundaries) should have automated backend parity assertions in CI whenever overlapping tool implementations change.</p>
+<h3 id="3-hierarchical-routing--domain-sub-agents">3. Hierarchical Routing / Domain Sub-Agents</h3>
+<p>Once tool domains separate cleanly (Billing &amp; ARR, Product Telemetry, Support Escalations, Renewal Forecasting), a lightweight router can delegate to domain-specific sub-agents, each owning a tight set of 8–12 cohesive tools rather than one monolithic 50-tool generalist.</p>
+<h3 id="4-production-trace-to-eval-flywheel">4. Production Trace-to-Eval Flywheel</h3>
+<p>Every time a user hits a confusing discrepancy, gives negative feedback, or triggers a fallback path in production, sanitize and promote that trace into the golden eval dataset. Over time, your evaluation suite becomes an exact map of real user expectations.</p>
+<hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>Scaling an AI chat assistant from a 4-tool demo to a 50+ tool system teaches a humbling lesson: <strong>most &quot;AI inconsistency&quot; bugs are actually systems-engineering, data-contract, and evaluation problems.</strong></p>
+<ul>
+<li>LLMs degrade when forced to disambiguate dozens of overlapping tool schemas at once, so explicit boundaries and routing rules matter.</li>
+<li>Aligning business logic across tools eliminates silent contradictions; when legitimate domain discrepancies remain, explicit exception rules in the system prompt turn confusion into clear explanations.</li>
+<li>Measuring <code translate="no" v-pre>pass^k</code> alongside deterministic trajectory/parity checks and LLM judges prevents flaky routing from sneaking into production.</li>
+</ul>
+<p>There are real trade-offs to keep in mind here. Multi-trial <code translate="no" v-pre>pass^k</code> evaluations multiply API token costs, LLM judges can drift across model updates unless pinned and calibrated against human-labeled samples, and building a full tool discovery engine is unnecessary overhead if your assistant only has five tools. Start with clean schemas, aligned tool logic, and a small deterministic eval suite, then scale the architecture as your tool count demands it.</p>
+<p><em>All images, unless otherwise noted, are by the author.</em></p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic: Demystifying Evals for AI Agents</a></li>
+<li><a href="https://arxiv.org/abs/2406.12045">Sierra: tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a></li>
+<li><a href="../building-ai-agent-with-llama-3/">Building AI Agent With Llama 3</a></li>
+<li><a href="../building-a-multi-agent-application-to-interact-with-google-products/">Building a Multi-Agent Application to Interact with Google Products</a></li>
+</ul>
+<p>Thanks for reading! Have thoughts or questions? Connect with me on <a href="https://www.linkedin.com/in/ransaka/">LinkedIn</a>.</p>
+
+                <div id="retype-tags" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-6 mb-6 clear-both">
+                    <span>
+                        <a href="../../../tags/">
+                            <svg class="inline-block -mb-px mr-1.5 text-body-link hover:text-body-link-hover" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" overflow="visible" fill="currentColor"><g><path d="M21.3 9.88l-8.59-8.59C12.52 1.11 12.27 1 12 1H2c-.55 0-1 .45-1 1v10c0 .27.11.52.29.71l8.59 8.58c.57.57 1.32.88 2.12.88s1.55-.31 2.12-.88l7.17-7.17a3.009 3.009 0 00.01-4.24zm-1.42 2.82l-7.17 7.17c-.39.39-1.02.39-1.42 0L3 11.59V3h8.59l8.29 8.29c.39.39.39 1.03 0 1.41z" /><path d="M7.01 6C6.45 6 6 6.45 6 7s.45 1 1 1 1-.45 1-1-.44-1-.99-1z" /></g></svg>
+                        </a>
+                        <span class="mr-2"><a href="../../../tags/ai-agents/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>ai-agents</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/evaluation/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>evaluation</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/llm/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>llm</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/tool-calling/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>tool-calling</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../tags/architecture/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>architecture</span>
+                </a></span>
+                    </span>
+                
+                </div>
+
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../writing/ai-agents-llms/building-ai-agent-with-llama-3/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Using Llama 3 for Building AI Agents</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../writing/deep-learning-nlp/building-crnn-model-for-sinhala-ocr/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Building CRNN model for Sinhala OCR&#160;Tasks</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026 Ransaka Ravihara. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Why Multi-Tool AI Agents Become Inconsistent (and How to Evaluate Them)", level: 3, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: true, tocDepth: 23, "md": "/writing/ai-agents-llms/why-multi-tool-ai-agents-become-inconsistent.md" }</script>
+</body>
+</html>
