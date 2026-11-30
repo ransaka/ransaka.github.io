@@ -1,4 +1,6 @@
 ---
+title: "Use SMOTE with Caution"
+description: "Why synthetic minority oversampling can amplify noise on imbalanced datasets, and practical alternatives like class weights and error analysis."
 tags: [smote, classification, class imbalance, machine learning]
 ---
 # Use SMOTE with Caution

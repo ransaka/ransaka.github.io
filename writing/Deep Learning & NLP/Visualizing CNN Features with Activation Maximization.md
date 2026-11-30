@@ -1,3 +1,9 @@
+---
+title: "Visualizing CNN Features with Activation Maximization"
+description: "Understanding what individual convolutional filters learn in VGG16 using gradient ascent activation maximization, L2 decay, and PyTorch hooks."
+tags: [cnn, interpretability, computer-vision, pytorch]
+---
+
 # Visualizing CNN Features with Activation Maximization
 
 ![Activation Maps](../../Images/activation-maximization/banner.png)

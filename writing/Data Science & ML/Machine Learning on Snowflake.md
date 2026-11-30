@@ -1,4 +1,6 @@
 ---
+title: "Machine Learning on Snowflake"
+description: "Hands-on guide to building preprocessing pipelines, Python UDFs, and stored-procedure ML training workflows using Snowpark Python."
 tags: [snowflake, cloud, data engineering, machine learning]
 ---
 

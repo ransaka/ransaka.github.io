@@ -1,3 +1,9 @@
+---
+title: "Building CRNN model for Sinhala OCR Tasks"
+description: "Step-by-step guide to training an end-to-end Convolutional Recurrent Neural Network (CRNN) with CTC loss for Sinhala OCR in PyTorch."
+tags: [ocr, crnn, pytorch, deep-learning, sinhala-nlp]
+---
+
 # Building CRNN model for Sinhala OCR Tasks
 ### _Step-by-step guide to training own OCR model_
 ![Welcome](../../Images/crnn-sinhala/output.png)

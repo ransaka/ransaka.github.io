@@ -1,3 +1,11 @@
+---
+label: Projects
+title: "Projects"
+description: "Open-source AI agents, Sinhala NLP models, and applied ML projects by Ransaka Ravihara."
+image: Images/social-card.png
+order: 40
+---
+
 # Projects
 
 === Daily Llama
@@ -10,7 +18,7 @@ This project presents a retrieval-augmented generation framework tailored for ne
 
 ==- First Ever Sinhala Sentence Transformer Model
 
-Indepedent research project to create the first ever Sinhala Sentence Transformer Model. I was able to create a model that can be used to encode Sinhala sentences into vectors. This model can be used for various NLP tasks such as sentence similarity, sentence classification, etc. Further, I was able to create a BERT model that can be used for Sinhala masked language modeling. For more information, please refer to the HuggingFace space below.
+Independent research project to create the first ever Sinhala Sentence Transformer Model. I was able to create a model that can be used to encode Sinhala sentences into vectors. This model can be used for various NLP tasks such as sentence similarity, sentence classification, etc. Further, I was able to create a BERT model that can be used for Sinhala masked language modeling. For more information, please refer to the HuggingFace space below.
 ![](Images/blog/sentence-similarity.png)
 [!ref target="blank" text="Sinhala Embeddings"](https://huggingface.co/spaces/Ransaka/sinhala-embedding-space)
 

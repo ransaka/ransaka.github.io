@@ -2,12 +2,25 @@ input: .
 output: .retype
 url: ransaka.github.io
 branding:
-  title: Ransaka's Blog
+  title: Ransaka Ravihara
   logo: Images/blog/age_dist.png
 meta:
-  title: "  | Ransaka's Blog"
+  title: " | Ransaka Ravihara"
+links:
+  - text: Writing
+    link: /writing/
+  - text: Projects
+    link: /projects/
+  - text: GitHub
+    link: https://github.com/ransaka
+    target: blank
+  - text: LinkedIn
+    link: https://www.linkedin.com/in/ransaka/
+    target: blank
+  - text: Contact
+    link: /contact/
 footer:
-  copyright: "&copy; Copyright {{ year }}. All rights reserved."
+  copyright: "&copy; Copyright {{ year }} Ransaka Ravihara. All rights reserved."
 integrations:
   googleAnalytics:
     id: G-RVTWV1VZXC

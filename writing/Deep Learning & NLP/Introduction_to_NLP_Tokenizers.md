@@ -1,3 +1,10 @@
+---
+title: "Tokenization 101"
+description: "Comparing word, character, and subword WordPiece tokenizers in Hugging Face across English and Sinhala text corpora."
+image: ../../Images/social-card.png
+tags: [nlp, tokenization, transformers, sinhala-nlp]
+---
+
 # Tokenization 101
 
 ## Necessary Imports and installs
